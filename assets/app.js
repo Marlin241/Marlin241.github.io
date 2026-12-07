@@ -6,7 +6,7 @@ const TR = (fr, en) => (EN ? en : fr);
 class DCLogic {}
 class Component extends DCLogic {
 componentDidMount() {
-this.onResize = () => { const h = this.isHoriz(); if (h !== (this.state && this.state.horiz) || (window.innerHeight !== this.lastH && h)) { this.lastH = window.innerHeight; this.setState({ horiz: h, vw: window.innerWidth, vh: window.innerHeight }); } };
+this.onResize = () => { const h = this.isHoriz(); if (h !== (this.state && this.state.horiz) || (h && (window.innerHeight !== this.lastH || document.documentElement.clientWidth !== this.lastW))) { this.lastH = window.innerHeight; this.lastW = document.documentElement.clientWidth; this.setState({ horiz: h, vw: document.documentElement.clientWidth, vh: window.innerHeight }); } };
 window.addEventListener('resize', this.onResize);
 }
 componentWillUnmount() {
@@ -104,7 +104,7 @@ const p = Math.min(1, Math.max(0, -r.top / total));
 const seg = p * 4, si = Math.min(3, Math.floor(seg)), f = seg - si;
 const u = f < 0.22 ? 0 : f > 0.78 ? 1 : (function (x) { return x * x * (3 - 2 * x); })((f - 0.22) / 0.56);
 const q = (si + u) / 4;
-const dist = tr.scrollWidth - window.innerWidth;
+const dist = tr.scrollWidth - document.documentElement.clientWidth;
 tr.style.transform = 'translate3d(' + (-q * dist) + 'px,0,0)';
 if (this.hudFill) this.hudFill.style.width = (q * 100) + '%';
 if (this.hudDot) this.hudDot.style.left = (q * 100) + '%';
@@ -372,7 +372,7 @@ this.layerItems = this.LAYERS.map((l, k) => ({ ...l, ref: (el) => { this.blocks[
 }
 const st = this.state || {};
 const horiz = st.horiz != null ? st.horiz : this.isHoriz();
-const vw = st.vw || (typeof window !== 'undefined' ? window.innerWidth : 1440);
+const vw = st.vw || (typeof document !== 'undefined' ? document.documentElement.clientWidth : 1440);
 const vh = st.vh || (typeof window !== 'undefined' ? window.innerHeight : 900);
 const SH = horiz ? vh : 880;
 return {
