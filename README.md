@@ -4,7 +4,8 @@ Site personnel : développeur full-stack et étudiant en Big Data à Dakar.
 
 - HTML, CSS et JavaScript sans dépendance ni étape de build.
 - Animations en canvas (particules, globe, réseau de neurones) et une grue qui empile la stack.
-- Déployé automatiquement sur GitHub Pages par GitHub Actions à chaque push sur `main` (`.github/workflows/pages.yml`).
+- En ligne sur https://rolandmombo.vercel.app, redéployé par Vercel à chaque push sur `main`.
+- GitHub Actions vérifie le code et publie sur GitHub Pages une redirection de l'ancienne adresse (`.github/workflows/pages.yml`).
 
 ## Lancer en local
 

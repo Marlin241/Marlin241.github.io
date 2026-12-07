@@ -1,4 +1,4 @@
-name: Déploiement GitHub Pages
+name: Vérification et redirection GitHub Pages
 
 on:
   push:
@@ -40,8 +40,10 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/configure-pages@v5
+      - name: Préparer la redirection vers la nouvelle adresse
+        run: bash .github/redirection.sh _redirection
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: .
+          path: _redirection
       - id: deploiement
         uses: actions/deploy-pages@v4
