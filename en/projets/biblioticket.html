@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){var p="en",o="/projets/biblioticket.html",s=null;try{s=localStorage.getItem("lang")}catch(e){}var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]);var w=s||(l.some(function(x){return /^(fr|wo)/i.test(x)})?"fr":"en");if(w!==p)location.replace(o+location.hash);})();</script>
+<link rel="alternate" hreflang="fr" href="https://marlin241.github.io/projets/biblioticket.html">
+<link rel="alternate" hreflang="en" href="https://marlin241.github.io/en/projets/biblioticket.html">
+<link rel="alternate" hreflang="x-default" href="https://marlin241.github.io/en/projets/biblioticket.html">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BiblioTicket — case study · Guy Roland Mombo Ndinga</title>
+<meta name="description" content="A complete CI/CD chain for a book-booking app with virtual tickets: every merge to main is tested, packaged and redeployed to Kubernetes with zero downtime.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23FF5A1F'%3ERM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../projets/case.css?v=202612072025">
+</head>
+<body>
+<div class="bar" aria-hidden="true"></div>
+<header><div class="wrap"><a class="logo" href="../index.html">RM/</a><span style="display: inline-flex; gap: 22px; align-items: center"><a href="../index.html#projets">← ALL PROJECTS</a><span class="langsw" style="display: inline-flex; gap: 6px; color: #F2F0EA"><a href="/projets/biblioticket.html" data-setlang="fr" hreflang="fr" lang="fr" style="color: #F2F0EA; opacity: .45">FR</a><span aria-hidden="true" style="opacity: .45">/</span><a href="/en/projets/biblioticket.html" data-setlang="en" hreflang="en" lang="en" aria-current="true" style="color: #F2F0EA; opacity: 1">EN</a></span></span></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<div class="kick rv">Case study 03 · ci/cd · kubernetes</div>
+<h1 class="rv" style="animation-delay:.1s">BiblioTicket</h1>
+<p class="lead rv" style="animation-delay:.25s">A complete CI/CD chain for a book-booking app with virtual tickets: every merge to main is tested, packaged and redeployed to Kubernetes with zero downtime.</p>
+<dl class="meta rv" style="animation-delay:.4s"><div><dt>Context</dt><dd>DevOps exam · BSc Big Data, DIT · team project</dd></div><div><dt>Role</dt><dd>Owner of the repositories and the deployment chain</dd></div><div><dt>Stack</dt><dd>FastAPI · React · GitHub Actions · Docker Hub · Kubernetes (k3d)</dd></div><div><dt>Status</dt><dd><span class="live">live</span></dd></div></dl>
+<div class="links"><a class="btn primary" href="https://biblioticket.wemmo.app">biblioticket.wemmo.app ↗</a><a class="btn" href="https://github.com/Marlin241/deployment-cd">deployment-cd ↗</a><a class="btn" href="https://github.com/Marlin241/backend-ci">backend-ci ↗</a><a class="btn" href="https://github.com/Marlin241/frontend-ci">frontend-ci ↗</a></div>
+</div></div>
+<section><div class="wrap sec"><div><div class="kick">01 / Context</div><h2>The problem</h2></div><div class="sr"><p>The application (FastAPI backend, React front end) had to be delivered by a team with real deployment discipline: nobody pushes to production by hand.</p><p>The main branch is protected: pull requests are mandatory, tests must pass before merging, and the owner's approval is required through CODEOWNERS.</p></div></div></section>
+<section><div class="wrap sec"><div><div class="kick">02 / Delivery</div><h2>What I built</h2></div><div class="items sr"><div><h3>Continuous integration</h3><p>A push to main on backend-ci or frontend-ci runs the tests, builds the Docker image and publishes it to Docker Hub (tagged with the first 7 characters of the commit, plus latest).</p></div><div><h3>Triggering the deployment</h3><p>The CI sends a repository_dispatch “nouvelle-image” event to the deployment repository.</p></div><div><h3>Continuous deployment</h3><p>The cd.yml workflow writes the new tag into the Kubernetes manifest, commits it, then applies the manifests to the k3d cluster.</p></div><div><h3>Rollback</h3><p>A documented procedure to go back to the previous version.</p></div></div></div></section>
+<section><div class="wrap"><div class="kick">03 / Architecture</div><h2 style="margin-bottom:36px">How the data flows</h2><div class="arch sr" role="img" aria-label="Diagram : push to main → tests → Docker image → Docker Hub → repository_dispatch → cd.yml → kubectl apply → k3d"><div class="node" style="--d: 7.2s; animation-delay: 0.00s">push to main</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.00s"></span></div><div class="node" style="--d: 7.2s; animation-delay: 0.90s">tests</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.40s"></span></div><div class="node" style="--d: 7.2s; animation-delay: 1.80s">Docker image</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.80s"></span></div><div class="node" style="--d: 7.2s; animation-delay: 2.70s">Docker Hub</div><div class="wire" aria-hidden="true"><span style="animation-delay: 1.20s"></span></div><div class="node" style="--d: 7.2s; animation-delay: 3.60s">repository_dispatch</div><div class="wire" aria-hidden="true"><span style="animation-delay: 1.60s"></span></div><div class="node" style="--d: 7.2s; animation-delay: 4.50s">cd.yml</div><div class="wire" aria-hidden="true"><span style="animation-delay: 2.00s"></span></div><div class="node" style="--d: 7.2s; animation-delay: 5.40s">kubectl apply</div><div class="wire" aria-hidden="true"><span style="animation-delay: 2.40s"></span></div><div class="node" style="--d: 7.2s; animation-delay: 6.30s">k3d</div></div></div></section>
+<section><div class="wrap"><div class="kick">Technical notes</div><h2 style="margin-bottom:36px">Under the hood</h2><div class="points"><div class="sr"><h3>Zero downtime</h3><p>Rolling update with <code>maxUnavailable: 0</code> and <code>maxSurge: 1</code>: a new pod must be ready before an old one is removed.</p></div><div class="sr"><h3>Traceability</h3><p>Every image is tagged with its commit; the versioned manifest keeps the deployment history.</p></div><div class="sr"><h3>Guardrails</h3><p>The deployment pipeline never runs on a pull request: it runs on our own server.</p></div><div class="sr"><h3>Teamwork</h3><p>One branch per Trello card, mandatory pull requests, owner review before merging.</p></div></div></div></section>
+
+<a class="next wrap" href="u-sen.html"><div class="kick">Next case study →</div><div class="t">U-Sen</div></a>
+</main>
+<footer><div class="wrap"><span>© 2026 Guy Roland Mombo Ndinga</span><a href="mailto:guyroland879@gmail.com">guyroland879@gmail.com</a></div></footer>
+<script src="../../projets/case.js?v=202612072025" defer></script>
+<script>document.querySelectorAll("[data-setlang]").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("lang",a.getAttribute("data-setlang"))}catch(e){}})});</script>
+</body>
+</html>

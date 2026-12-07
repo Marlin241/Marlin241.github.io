@@ -2,6 +2,11 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>(function(){var p="fr",o="/en/projets/biblioticket.html",s=null;try{s=localStorage.getItem("lang")}catch(e){}var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]);var w=s||(l.some(function(x){return /^(fr|wo)/i.test(x)})?"fr":"en");if(w!==p)location.replace(o+location.hash);})();</script>
+<link rel="alternate" hreflang="fr" href="https://marlin241.github.io/projets/biblioticket.html">
+<link rel="alternate" hreflang="en" href="https://marlin241.github.io/en/projets/biblioticket.html">
+<link rel="alternate" hreflang="x-default" href="https://marlin241.github.io/en/projets/biblioticket.html">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BiblioTicket — étude de cas · Guy Roland Mombo Ndinga</title>
 <meta name="description" content="Une chaîne CI/CD complète pour une app de réservation de livres avec ticket virtuel : chaque merge sur main est testé, empaqueté et redéployé sur Kubernetes, sans interruption.">
@@ -9,11 +14,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23FF5A1F'%3ERM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="case.css?v=202612072006">
+<link rel="stylesheet" href="case.css?v=202612072025">
 </head>
 <body>
 <div class="bar" aria-hidden="true"></div>
-<header><div class="wrap"><a class="logo" href="../index.html">RM/</a><span><a href="../index.html#projets">← TOUS LES PROJETS</a></span></div></header>
+<header><div class="wrap"><a class="logo" href="../index.html">RM/</a><span style="display: inline-flex; gap: 22px; align-items: center"><a href="../index.html#projets">← TOUS LES PROJETS</a><span class="langsw" style="display: inline-flex; gap: 6px; color: #F2F0EA"><a href="/projets/biblioticket.html" data-setlang="fr" hreflang="fr" lang="fr" aria-current="true" style="color: #F2F0EA; opacity: 1">FR</a><span aria-hidden="true" style="opacity: .45">/</span><a href="/en/projets/biblioticket.html" data-setlang="en" hreflang="en" lang="en" style="color: #F2F0EA; opacity: .45">EN</a></span></span></div></header>
 <main>
 <div class="hero"><div class="wrap">
 <div class="kick rv">Étude de cas 03 · ci/cd · kubernetes</div>
@@ -23,13 +28,14 @@
 <div class="links"><a class="btn primary" href="https://biblioticket.wemmo.app">biblioticket.wemmo.app ↗</a><a class="btn" href="https://github.com/Marlin241/deployment-cd">deployment-cd ↗</a><a class="btn" href="https://github.com/Marlin241/backend-ci">backend-ci ↗</a><a class="btn" href="https://github.com/Marlin241/frontend-ci">frontend-ci ↗</a></div>
 </div></div>
 <section><div class="wrap sec"><div><div class="kick">01 / Contexte</div><h2>Le problème</h2></div><div class="sr"><p>L'application (backend FastAPI, frontend React) devait être livrée par une équipe, avec une vraie discipline de déploiement : personne ne pousse en production à la main.</p><p>La branche main est protégée : pull request obligatoire, tests verts avant de merger, et validation du responsable exigée via CODEOWNERS.</p></div></div></section>
-<section><div class="wrap sec"><div><div class="kick">02 / Réalisation</div><h2>Ce que j'ai construit</h2></div><div class="items sr"><div><h3>Intégration continue</h3><p>Un push sur main de backend-ci ou frontend-ci lance les tests, construit l&#39;image Docker et la publie sur Docker Hub (tag : 7 premiers caractères du commit, plus latest).</p></div><div><h3>Déclenchement du déploiement</h3><p>La CI envoie un événement repository_dispatch « nouvelle-image » au dépôt de déploiement.</p></div><div><h3>Déploiement continu</h3><p>Le workflow cd.yml inscrit le nouveau tag dans le manifest Kubernetes, le committe, puis applique les manifests sur le cluster k3d.</p></div><div><h3>Retour arrière</h3><p>Procédure documentée pour revenir à la version précédente.</p></div></div></div></section>
+<section><div class="wrap sec"><div><div class="kick">02 / Réalisation</div><h2>Ce que j&#39;ai construit</h2></div><div class="items sr"><div><h3>Intégration continue</h3><p>Un push sur main de backend-ci ou frontend-ci lance les tests, construit l&#39;image Docker et la publie sur Docker Hub (tag : 7 premiers caractères du commit, plus latest).</p></div><div><h3>Déclenchement du déploiement</h3><p>La CI envoie un événement repository_dispatch « nouvelle-image » au dépôt de déploiement.</p></div><div><h3>Déploiement continu</h3><p>Le workflow cd.yml inscrit le nouveau tag dans le manifest Kubernetes, le committe, puis applique les manifests sur le cluster k3d.</p></div><div><h3>Retour arrière</h3><p>Procédure documentée pour revenir à la version précédente.</p></div></div></div></section>
 <section><div class="wrap"><div class="kick">03 / Architecture</div><h2 style="margin-bottom:36px">Le chemin des données</h2><div class="arch sr" role="img" aria-label="Schéma : push sur main → tests → image Docker → Docker Hub → repository_dispatch → cd.yml → kubectl apply → k3d"><div class="node" style="--d: 7.2s; animation-delay: 0.00s">push sur main</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.00s"></span></div><div class="node" style="--d: 7.2s; animation-delay: 0.90s">tests</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.40s"></span></div><div class="node" style="--d: 7.2s; animation-delay: 1.80s">image Docker</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.80s"></span></div><div class="node" style="--d: 7.2s; animation-delay: 2.70s">Docker Hub</div><div class="wire" aria-hidden="true"><span style="animation-delay: 1.20s"></span></div><div class="node" style="--d: 7.2s; animation-delay: 3.60s">repository_dispatch</div><div class="wire" aria-hidden="true"><span style="animation-delay: 1.60s"></span></div><div class="node" style="--d: 7.2s; animation-delay: 4.50s">cd.yml</div><div class="wire" aria-hidden="true"><span style="animation-delay: 2.00s"></span></div><div class="node" style="--d: 7.2s; animation-delay: 5.40s">kubectl apply</div><div class="wire" aria-hidden="true"><span style="animation-delay: 2.40s"></span></div><div class="node" style="--d: 7.2s; animation-delay: 6.30s">k3d</div></div></div></section>
 <section><div class="wrap"><div class="kick">Points techniques</div><h2 style="margin-bottom:36px">Sous le capot</h2><div class="points"><div class="sr"><h3>Zéro interruption</h3><p>Rolling update avec <code>maxUnavailable: 0</code> et <code>maxSurge: 1</code> : un nouveau pod doit être prêt avant qu&#39;un ancien soit retiré.</p></div><div class="sr"><h3>Traçabilité</h3><p>Chaque image est taguée avec son commit ; le manifest versionné garde l&#39;historique des déploiements.</p></div><div class="sr"><h3>Garde-fous</h3><p>Le pipeline de déploiement ne se déclenche jamais sur une pull request : il s&#39;exécute sur notre serveur.</p></div><div class="sr"><h3>Travail en équipe</h3><p>Branches par carte Trello, PR obligatoires, revue du responsable avant merge.</p></div></div></div></section>
 
 <a class="next wrap" href="u-sen.html"><div class="kick">Étude de cas suivante →</div><div class="t">U-Sen</div></a>
 </main>
 <footer><div class="wrap"><span>© 2026 Guy Roland Mombo Ndinga</span><a href="mailto:guyroland879@gmail.com">guyroland879@gmail.com</a></div></footer>
-<script src="case.js?v=202612072006" defer></script>
+<script src="case.js?v=202612072025" defer></script>
+<script>document.querySelectorAll("[data-setlang]").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("lang",a.getAttribute("data-setlang"))}catch(e){}})});</script>
 </body>
 </html>

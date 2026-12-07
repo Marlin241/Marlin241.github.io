@@ -2,6 +2,11 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>(function(){var p="fr",o="/en/projets/mediclapro.html",s=null;try{s=localStorage.getItem("lang")}catch(e){}var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]);var w=s||(l.some(function(x){return /^(fr|wo)/i.test(x)})?"fr":"en");if(w!==p)location.replace(o+location.hash);})();</script>
+<link rel="alternate" hreflang="fr" href="https://marlin241.github.io/projets/mediclapro.html">
+<link rel="alternate" hreflang="en" href="https://marlin241.github.io/en/projets/mediclapro.html">
+<link rel="alternate" hreflang="x-default" href="https://marlin241.github.io/en/projets/mediclapro.html">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MediclaPro — étude de cas · Guy Roland Mombo Ndinga</title>
 <meta name="description" content="Une plateforme e-commerce du domaine médical, en production. J&#x27;ai réalisé l&#x27;intégralité du backend en Node.js / TypeScript sur Medusa.">
@@ -9,11 +14,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23FF5A1F'%3ERM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="case.css?v=202612072006">
+<link rel="stylesheet" href="case.css?v=202612072025">
 </head>
 <body>
 <div class="bar" aria-hidden="true"></div>
-<header><div class="wrap"><a class="logo" href="../index.html">RM/</a><span><a href="../index.html#projets">← TOUS LES PROJETS</a></span></div></header>
+<header><div class="wrap"><a class="logo" href="../index.html">RM/</a><span style="display: inline-flex; gap: 22px; align-items: center"><a href="../index.html#projets">← TOUS LES PROJETS</a><span class="langsw" style="display: inline-flex; gap: 6px; color: #F2F0EA"><a href="/projets/mediclapro.html" data-setlang="fr" hreflang="fr" lang="fr" aria-current="true" style="color: #F2F0EA; opacity: 1">FR</a><span aria-hidden="true" style="opacity: .45">/</span><a href="/en/projets/mediclapro.html" data-setlang="en" hreflang="en" lang="en" style="color: #F2F0EA; opacity: .45">EN</a></span></span></div></header>
 <main>
 <div class="hero"><div class="wrap">
 <div class="kick rv">Étude de cas 02 · e-commerce · backend</div>
@@ -23,13 +28,14 @@
 <div class="links"><a class="btn primary" href="https://mediclapro.sn">mediclapro.sn ↗</a></div>
 </div></div>
 <section><div class="wrap sec"><div><div class="kick">01 / Contexte</div><h2>Le problème</h2></div><div class="sr"><p>Yokkute Labs, l'agence que je co-dirige, accompagne les PME dans leur digitalisation. MediclaPro est la plateforme e-commerce que nous avons livrée pour le domaine médical.</p><p>J'ai pris en charge tout le backend ; un coéquipier a réalisé l'essentiel du frontend, auquel j'ai aussi contribué.</p></div></div></section>
-<section><div class="wrap sec"><div><div class="kick">02 / Réalisation</div><h2>Ce que j'ai construit</h2></div><div class="items sr"><div><h3>Catalogue</h3><p>Produits et collections exposés par l&#39;API de la boutique.</p></div><div><h3>Panier</h3><p>Création et mise à jour des paniers, ajout et retrait d&#39;articles.</p></div><div><h3>Commandes</h3><p>Du panier validé à la commande enregistrée.</p></div><div><h3>Comptes clients</h3><p>Inscription, connexion et historique.</p></div></div></div></section>
+<section><div class="wrap sec"><div><div class="kick">02 / Réalisation</div><h2>Ce que j&#39;ai construit</h2></div><div class="items sr"><div><h3>Catalogue</h3><p>Produits et collections exposés par l&#39;API de la boutique.</p></div><div><h3>Panier</h3><p>Création et mise à jour des paniers, ajout et retrait d&#39;articles.</p></div><div><h3>Commandes</h3><p>Du panier validé à la commande enregistrée.</p></div><div><h3>Comptes clients</h3><p>Inscription, connexion et historique.</p></div></div></div></section>
 <section><div class="wrap"><div class="kick">03 / Architecture</div><h2 style="margin-bottom:36px">Le chemin des données</h2><div class="arch sr" role="img" aria-label="Schéma : Vitrine (front) → API Store · Medusa → Catalogue · Panier → Commandes · Clients"><div class="node" style="--d: 3.6s; animation-delay: 0.00s">Vitrine (front)</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.00s"></span></div><div class="node" style="--d: 3.6s; animation-delay: 0.90s">API Store · Medusa</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.40s"></span></div><div class="node" style="--d: 3.6s; animation-delay: 1.80s">Catalogue · Panier</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.80s"></span></div><div class="node" style="--d: 3.6s; animation-delay: 2.70s">Commandes · Clients</div></div></div></section>
 <section><div class="wrap"><div class="kick">Points techniques</div><h2 style="margin-bottom:36px">Sous le capot</h2><div class="points"><div class="sr"><h3>Pourquoi Medusa</h3><p>Un moteur e-commerce headless en Node.js : les briques catalogue, panier et commande existent, je les configure et je les étends.</p></div><div class="sr"><h3>TypeScript</h3><p>Tout le backend est typé, du modèle de données aux routes.</p></div><div class="sr"><h3>API REST</h3><p>Le front consomme les routes de la boutique, par exemple <code>POST /store/carts/:id/line-items</code>.</p></div><div class="sr"><h3>Mise en production</h3><p>Plateforme en ligne sur mediclapro.sn.</p></div></div></div></section>
 
 <a class="next wrap" href="biblioticket.html"><div class="kick">Étude de cas suivante →</div><div class="t">BiblioTicket</div></a>
 </main>
 <footer><div class="wrap"><span>© 2026 Guy Roland Mombo Ndinga</span><a href="mailto:guyroland879@gmail.com">guyroland879@gmail.com</a></div></footer>
-<script src="case.js?v=202612072006" defer></script>
+<script src="case.js?v=202612072025" defer></script>
+<script>document.querySelectorAll("[data-setlang]").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("lang",a.getAttribute("data-setlang"))}catch(e){}})});</script>
 </body>
 </html>

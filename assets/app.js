@@ -1,6 +1,8 @@
 /* Portfolio — Guy Roland Mombo Ndinga. Code sans dépendance. */
 (function () {
 'use strict';
+const EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+const TR = (fr, en) => (EN ? en : fr);
 class DCLogic {}
 class Component extends DCLogic {
 componentDidMount() {
@@ -83,7 +85,7 @@ this.raf7 = requestAnimationFrame(loop);
 startJourney() {
 if (this.jOn) return;
 this.jOn = true;
-const names = ['ORIGINE', 'COLLECTE', 'INTELLIGENCE', 'INFRASTRUCTURE', 'LIVRAISON'];
+const names = EN ? ['ORIGIN', 'COLLECTION', 'INTELLIGENCE', 'INFRASTRUCTURE', 'DELIVERY'] : ['ORIGINE', 'COLLECTE', 'INTELLIGENCE', 'INFRASTRUCTURE', 'LIVRAISON'];
 let last = -1;
 const loop = () => {
 const j = this.jEl, tr = this.trEl;
@@ -100,7 +102,7 @@ tr.style.transform = 'translate3d(' + (-q * dist) + 'px,0,0)';
 if (this.hudFill) this.hudFill.style.width = (q * 100) + '%';
 if (this.hudDot) this.hudDot.style.left = (q * 100) + '%';
 const i = Math.min(4, Math.round(q * 4));
-if (i !== last && this.hudLabel) { last = i; this.hudLabel.textContent = 'PAQUET 0x7F3A · ' + (i + 1) + '/5 ' + names[i]; }
+if (i !== last && this.hudLabel) { last = i; this.hudLabel.textContent = TR('PAQUET 0x7F3A · ', 'PACKET 0x7F3A · ') + (i + 1) + '/5 ' + names[i]; }
 } else if (tr && tr.style.transform) tr.style.transform = '';
 this.raf6 = requestAnimationFrame(loop);
 };
@@ -153,8 +155,8 @@ this.nnOn = true;
 const box = this.fitCanvas(cv, 'ro2');
 const ctx = box.ctx;
 const sizes = [5, 8, 10, 8, 5];
-const inTok = ['comment', 'déployer', 'fastapi', 'avec', 'docker ?'];
-const outTok = ['1 · Dockerfile', '2 · docker build', '3 · compose up', '4 · proxy nginx', '5 · https ✓'];
+const inTok = EN ? ['how', 'to deploy', 'fastapi', 'with', 'docker ?'] : ['comment', 'déployer', 'fastapi', 'avec', 'docker ?'];
+const outTok = ['1 · Dockerfile', '2 · docker build', '3 · compose up', TR('4 · proxy nginx', '4 · nginx proxy'), '5 · https ✓'];
 let seed = 3;
 const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
 const E = [];
@@ -253,22 +255,28 @@ let lines = (st.lines || this.initLines()).slice();
 if (cmd === '') return;
 const c = cmd.toLowerCase();
 const out = (t, color) => lines.push({ text: t, color: color || '#CFCCC4' });
-lines.push({ text: 'visiteur@roland:~$ ' + cmd, color: '#85827B' });
+lines.push({ text: TR('visiteur@roland:~$ ', 'visitor@roland:~$ ') + cmd, color: '#85827B' });
+const pad = (x, n) => (x + '                              ').slice(0, n);
 if (c === 'clear') lines = [];
-else if (c === 'help') { out('commandes disponibles :'); out('  whoami    qui je suis'); out('  projets   ce que j\'ai livré'); out('  stack     mes outils'); out('  contact   me joindre'); out('  ls        explorer'); out('  clear     nettoyer l\'écran'); }
-else if (c === 'whoami') out('Guy Roland Mombo Ndinga — étudiant en L3 Big Data au DIT (Dakar), développeur full-stack, co-fondateur de Yokkute Labs.');
-else if (c === 'projets' || c === 'ls projets') { [['kairos','flutter · fastapi · next.js','live · google play'],['mediclapro','node.js · medusa','production'],['biblioticket','ci/cd · kubernetes','en ligne'],['u-sen','airflow · flask','en dév.'],['ferme-intel.','kafka · spark · airflow','académique'],['sira','flutter · wave','en dév.'],['kursbot','rag · chromadb','lab'],['infra','vps debian durci','en service']].forEach((r) => out((r[0] + '              ').slice(0, 14) + (r[1] + '                          ').slice(0, 26) + '[' + r[2] + ']', r[2].indexOf('dév') < 0 && r[2] !== 'lab' && r[2] !== 'académique' ? '#F2F0EA' : '#CFCCC4')); }
-else if (c === 'stack') { out('lang   typescript javascript python dart sql bash'); out('data   pandas pyspark scikit-learn airflow kafka streamlit'); out('ia     api llm · ollama · rag · chromadb · agents de code'); out('back   node.js medusa fastapi flask postgresql redis pytest'); out('front  react next.js vite tailwind flutter riverpod'); out('ops    docker compose k3d github-actions jenkins caddy nginx'); out('sécu   hardening ufw fail2ban ssh-clés certbot burp-suite'); }
+else if (c === 'help') {
+out(TR('commandes disponibles :', 'available commands:'));
+[['whoami', TR('qui je suis', 'who I am')], [TR('projets', 'projects'), TR('ce que j\'ai livré', 'what I have shipped')], ['stack', TR('mes outils', 'my tools')], ['contact', TR('me joindre', 'get in touch')], ['ls', TR('explorer', 'explore')], ['clear', TR('nettoyer l\'écran', 'clear the screen')]].forEach((r) => out('  ' + pad(r[0], 10) + r[1]));
+}
+else if (c === 'whoami') out(TR('Guy Roland Mombo Ndinga — étudiant en L3 Big Data au DIT (Dakar), développeur full-stack, co-fondateur de Yokkute Labs.', 'Guy Roland Mombo Ndinga — final-year Big Data student at DIT (Dakar), full-stack developer, co-founder of Yokkute Labs.'));
+else if (c === 'projets' || c === 'projects' || c === 'ls projets' || c === 'ls projects') {
+[['kairos', 'flutter · fastapi · next.js', TR('live · google play', 'live · google play'), 1], ['mediclapro', 'node.js · medusa', 'production', 1], ['biblioticket', 'ci/cd · kubernetes', TR('en ligne', 'live'), 1], ['u-sen', 'airflow · flask', TR('en dév.', 'in dev'), 0], [TR('ferme-intel.', 'smart-farm'), 'kafka · spark · airflow', TR('académique', 'academic'), 0], ['sira', 'flutter · wave', TR('en dév.', 'in dev'), 0], ['kursbot', 'rag · chromadb', 'lab', 0], ['infra', TR('vps debian durci', 'hardened debian vps'), TR('en service', 'running'), 1]].forEach((r) => out(pad(r[0], 14) + pad(r[1], 26) + '[' + r[2] + ']', r[3] ? '#F2F0EA' : '#CFCCC4'));
+}
+else if (c === 'stack') { out('lang   typescript javascript python dart sql bash'); out('data   pandas pyspark scikit-learn airflow kafka streamlit'); out(TR('ia     api llm · ollama · rag · chromadb · agents de code', 'ai     llm apis · ollama · rag · chromadb · coding agents')); out('back   node.js medusa fastapi flask postgresql redis pytest'); out('front  react next.js vite tailwind flutter riverpod'); out('ops    docker compose k3d github-actions jenkins caddy nginx'); out(TR('sécu   hardening ufw fail2ban ssh-clés certbot burp-suite', 'sec    hardening ufw fail2ban key-only-ssh certbot burp-suite')); }
 else if (c === 'contact') { out('email    guyroland879@gmail.com', '#F2F0EA'); out('github   github.com/Marlin241', '#F2F0EA'); out('linkedin linkedin.com/in/guy-roland-mombo-ndinga-39324238a', '#F2F0EA'); }
-else if (c === 'ls') out('projets/   stack/   contact.txt   secrets.env');
-else if (c.indexOf('cat secrets') === 0 || c.indexOf('sudo') === 0) out('permission refusée. bien essayé — ce serveur est durci.', '#4D7CFF');
+else if (c === 'ls') out(TR('projets/   stack/   contact.txt   secrets.env', 'projects/   stack/   contact.txt   secrets.env'));
+else if (c.indexOf('cat secrets') === 0 || c.indexOf('sudo') === 0) out(TR('permission refusée. bien essayé — ce serveur est durci.', 'permission denied. nice try — this server is hardened.'), '#4D7CFF');
 else if (c === 'cat contact.txt') out('guyroland879@gmail.com · github.com/Marlin241', '#F2F0EA');
-else out('commande introuvable : ' + cmd + ' — tapez help', '#4D7CFF');
+else out(TR('commande introuvable : ', 'command not found: ') + cmd + TR(' — tapez help', ' — type help'), '#4D7CFF');
 this.setState({ lines: lines, input: '' });
 setTimeout(() => { if (this.termOut) this.termOut.scrollTop = this.termOut.scrollHeight; }, 0);
 }
 initLines() {
-return [{ text: 'roland_mombo shell 1.0 — connecté depuis Dakar', color: '#85827B' }, { text: 'tapez help pour la liste des commandes, ou cliquez ci-dessous.', color: '#CFCCC4' }];
+return [{ text: TR('roland_mombo shell 1.0 — connecté depuis Dakar', 'roland_mombo shell 1.0 — connected from Dakar'), color: '#85827B' }, { text: TR('tapez help pour la liste des commandes, ou cliquez ci-dessous.', 'type help to list the commands, or click below.'), color: '#CFCCC4' }];
 }
 startCrane() {
 const st = this.stage;
@@ -332,8 +340,8 @@ el.style.borderColor = active ? acc : '#2A2A2E';
 el.style.boxShadow = active ? '0 18px 40px -18px ' + acc : 'none';
 }
 if (this.done) { this.done.style.opacity = building ? 0 : fadeOut; this.done.style.transform = 'translate(' + (towX - bw / 2) + 'px,' + (top(L - 1) - 28) + 'px)'; }
-if (this.hud && i !== lastI && building) { lastI = i; this.hud.textContent = '> crane.lift(couche ' + (i + 1) + '/' + L + ' : ' + this.LAYERS[i].name + ')'; }
-if (this.hud && !building && lastI !== -2) { lastI = -2; this.hud.textContent = '> ' + L + '/' + L + ' couches en place · status 200'; }
+if (this.hud && i !== lastI && building) { lastI = i; this.hud.textContent = TR('> crane.lift(couche ', '> crane.lift(layer ') + (i + 1) + '/' + L + ' : ' + this.LAYERS[i].name + ')'; }
+if (this.hud && !building && lastI !== -2) { lastI = -2; this.hud.textContent = '> ' + L + '/' + L + TR(' couches en place · status 200', ' layers in place · status 200'); }
 if (!reduce) this.raf2 = requestAnimationFrame(tick);
 };
 this.raf2 = requestAnimationFrame(tick);

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){var p="en",o="/projets/ferme-intelligente.html",s=null;try{s=localStorage.getItem("lang")}catch(e){}var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]);var w=s||(l.some(function(x){return /^(fr|wo)/i.test(x)})?"fr":"en");if(w!==p)location.replace(o+location.hash);})();</script>
+<link rel="alternate" hreflang="fr" href="https://marlin241.github.io/projets/ferme-intelligente.html">
+<link rel="alternate" hreflang="en" href="https://marlin241.github.io/en/projets/ferme-intelligente.html">
+<link rel="alternate" hreflang="x-default" href="https://marlin241.github.io/en/projets/ferme-intelligente.html">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart farm — case study · Guy Roland Mombo Ndinga</title>
+<meta name="description" content="An end-to-end Big Data pipeline: simulated robots stream their sensor data in real time all the way to the farmer&#x27;s dashboard.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23FF5A1F'%3ERM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../projets/case.css?v=202612072025">
+</head>
+<body>
+<div class="bar" aria-hidden="true"></div>
+<header><div class="wrap"><a class="logo" href="../index.html">RM/</a><span style="display: inline-flex; gap: 22px; align-items: center"><a href="../index.html#projets">← ALL PROJECTS</a><span class="langsw" style="display: inline-flex; gap: 6px; color: #F2F0EA"><a href="/projets/ferme-intelligente.html" data-setlang="fr" hreflang="fr" lang="fr" style="color: #F2F0EA; opacity: .45">FR</a><span aria-hidden="true" style="opacity: .45">/</span><a href="/en/projets/ferme-intelligente.html" data-setlang="en" hreflang="en" lang="en" aria-current="true" style="color: #F2F0EA; opacity: 1">EN</a></span></span></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<div class="kick rv">Case study 05 · big data · real time</div>
+<h1 class="rv" style="animation-delay:.1s">Smart farm</h1>
+<p class="lead rv" style="animation-delay:.25s">An end-to-end Big Data pipeline: simulated robots stream their sensor data in real time all the way to the farmer's dashboard.</p>
+<dl class="meta rv" style="animation-delay:.4s"><div><dt>Context</dt><dd>Academic project</dd></div><div><dt>Stack</dt><dd>Webots · Kafka · MinIO · Spark · Airflow · Dash / Plotly · Docker</dd></div><div><dt>Status</dt><dd>academic</dd></div></dl>
+<div class="links"><a class="btn primary" href="https://github.com/Marlin241/smart_agriculture">Code on GitHub ↗</a></div>
+</div></div>
+<section><div class="wrap sec"><div><div class="kick">01 / Context</div><h2>The problem</h2></div><div class="sr"><p>The project simulates a farm with 4 fields (wheat, maize, sunflower, soy). Virtual robots measure temperature, humidity, nutrients (NPK) and crop stress.</p><p>Everything runs in Docker except the Webots simulation.</p></div></div></section>
+<section><div class="wrap sec"><div><div class="kick">02 / Delivery</div><h2>What I built</h2></div><div class="items sr"><div><h3>Streaming</h3><p>The robots publish their readings as JSON to the Kafka topic sensor_data.</p></div><div><h3>Raw storage</h3><p>A Kafka consumer writes the data as Parquet to a MinIO “raw” bucket.</p></div><div><h3>Processing</h3><p>Every hour, Airflow triggers a Spark job that cleans and enriches the data (alerts, stress score) into the “clean” bucket.</p></div><div><h3>Dashboard</h3><p>A Dash / Plotly dashboard, refreshed every 5 minutes, shows the state of the fields.</p></div></div></div></section>
+<section><div class="wrap"><div class="kick">03 / Architecture</div><h2 style="margin-bottom:36px">How the data flows</h2><div class="arch sr" role="img" aria-label="Diagram : Webots robots → Kafka → Parquet · MinIO raw → Spark → MinIO clean → Dash dashboard"><div class="node" style="--d: 5.4s; animation-delay: 0.00s">Webots robots</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.00s"></span></div><div class="node" style="--d: 5.4s; animation-delay: 0.90s">Kafka</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.40s"></span></div><div class="node" style="--d: 5.4s; animation-delay: 1.80s">Parquet · MinIO raw</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.80s"></span></div><div class="node" style="--d: 5.4s; animation-delay: 2.70s">Spark</div><div class="wire" aria-hidden="true"><span style="animation-delay: 1.20s"></span></div><div class="node" style="--d: 5.4s; animation-delay: 3.60s">MinIO clean</div><div class="wire" aria-hidden="true"><span style="animation-delay: 1.60s"></span></div><div class="node" style="--d: 5.4s; animation-delay: 4.50s">Dash dashboard</div></div></div></section>
+<section><div class="wrap"><div class="kick">Technical notes</div><h2 style="margin-bottom:36px">Under the hood</h2><div class="points"><div class="sr"><h3>Real time and batch</h3><p>Kafka for the continuous stream, Spark scheduled by Airflow for heavy processing.</p></div><div class="sr"><h3>Object storage</h3><p>MinIO, S3-compatible, keeps raw data and clean data apart.</p></div><div class="sr"><h3>Orchestration</h3><p>4 Airflow DAGs drive the processing.</p></div></div></div></section>
+
+<a class="next wrap" href="kairos.html"><div class="kick">Next case study →</div><div class="t">Kairos</div></a>
+</main>
+<footer><div class="wrap"><span>© 2026 Guy Roland Mombo Ndinga</span><a href="mailto:guyroland879@gmail.com">guyroland879@gmail.com</a></div></footer>
+<script src="../../projets/case.js?v=202612072025" defer></script>
+<script>document.querySelectorAll("[data-setlang]").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("lang",a.getAttribute("data-setlang"))}catch(e){}})});</script>
+</body>
+</html>

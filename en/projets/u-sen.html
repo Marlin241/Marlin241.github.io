@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){var p="en",o="/projets/u-sen.html",s=null;try{s=localStorage.getItem("lang")}catch(e){}var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]);var w=s||(l.some(function(x){return /^(fr|wo)/i.test(x)})?"fr":"en");if(w!==p)location.replace(o+location.hash);})();</script>
+<link rel="alternate" hreflang="fr" href="https://marlin241.github.io/projets/u-sen.html">
+<link rel="alternate" hreflang="en" href="https://marlin241.github.io/en/projets/u-sen.html">
+<link rel="alternate" hreflang="x-default" href="https://marlin241.github.io/en/projets/u-sen.html">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>U-Sen — case study · Guy Roland Mombo Ndinga</title>
+<meta name="description" content="The catalogue of accredited higher-education institutions in Senegal: an Airflow pipeline that turns ANAQ-SUP public data into complete profiles.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23FF5A1F'%3ERM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../projets/case.css?v=202612072025">
+</head>
+<body>
+<div class="bar" aria-hidden="true"></div>
+<header><div class="wrap"><a class="logo" href="../index.html">RM/</a><span style="display: inline-flex; gap: 22px; align-items: center"><a href="../index.html#projets">← ALL PROJECTS</a><span class="langsw" style="display: inline-flex; gap: 6px; color: #F2F0EA"><a href="/projets/u-sen.html" data-setlang="fr" hreflang="fr" lang="fr" style="color: #F2F0EA; opacity: .45">FR</a><span aria-hidden="true" style="opacity: .45">/</span><a href="/en/projets/u-sen.html" data-setlang="en" hreflang="en" lang="en" aria-current="true" style="color: #F2F0EA; opacity: 1">EN</a></span></span></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<div class="kick rv">Case study 04 · data engineering</div>
+<h1 class="rv" style="animation-delay:.1s">U-Sen</h1>
+<p class="lead rv" style="animation-delay:.25s">The catalogue of accredited higher-education institutions in Senegal: an Airflow pipeline that turns ANAQ-SUP public data into complete profiles.</p>
+<dl class="meta rv" style="animation-delay:.4s"><div><dt>Role</dt><dd>Design and development</dd></div><div><dt>Stack</dt><dd>Airflow · Python · Flask · PostgreSQL · Docker Compose</dd></div><div><dt>Status</dt><dd>in development</dd></div></dl>
+
+</div></div>
+<section><div class="wrap sec"><div><div class="kick">01 / Context</div><h2>The problem</h2></div><div class="sr"><p>Information on accredited institutions exists, but it is scattered and hard to use for a student looking for a programme.</p><p>U-Sen brings it together in a clean, searchable catalogue.</p></div></div></section>
+<section><div class="wrap sec"><div><div class="kick">02 / Delivery</div><h2>What I built</h2></div><div class="items sr"><div><h3>Collection</h3><p>An Airflow DAG retrieves the data published by ANAQ-SUP.</p></div><div><h3>Enrichment</h3><p>A module completes each profile with the institution’s website, logo and banner.</p></div><div><h3>Storage and API</h3><p>Cleaned data is stored in PostgreSQL and served by a Flask API.</p></div><div><h3>Containers</h3><p>Everything runs with Docker Compose.</p></div></div></div></section>
+<section><div class="wrap"><div class="kick">03 / Architecture</div><h2 style="margin-bottom:36px">How the data flows</h2><div class="arch sr" role="img" aria-label="Diagram : ANAQ-SUP (web) → Airflow DAG → Cleaning → Enrichment → PostgreSQL → Flask API"><div class="node" style="--d: 5.4s; animation-delay: 0.00s">ANAQ-SUP (web)</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.00s"></span></div><div class="node" style="--d: 5.4s; animation-delay: 0.90s">Airflow DAG</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.40s"></span></div><div class="node" style="--d: 5.4s; animation-delay: 1.80s">Cleaning</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.80s"></span></div><div class="node" style="--d: 5.4s; animation-delay: 2.70s">Enrichment</div><div class="wire" aria-hidden="true"><span style="animation-delay: 1.20s"></span></div><div class="node" style="--d: 5.4s; animation-delay: 3.60s">PostgreSQL</div><div class="wire" aria-hidden="true"><span style="animation-delay: 1.60s"></span></div><div class="node" style="--d: 5.4s; animation-delay: 4.50s">Flask API</div></div></div></section>
+<section><div class="wrap"><div class="kick">Technical notes</div><h2 style="margin-bottom:36px">Under the hood</h2><div class="points"><div class="sr"><h3>Orchestration</h3><p>Airflow schedules and replays the collection, step by step.</p></div><div class="sr"><h3>Data quality</h3><p>Cleaning and normalisation before anything is written to the database.</p></div><div class="sr"><h3>Enriched data</h3><p>Each institution gets a visual identity and a link to its website.</p></div></div></div></section>
+<section><div class="wrap sec"><div><div class="kick">04 / What&#39;s next</div></div><div><p>The project is in development: it is not in production yet.</p></div></div></section>
+<a class="next wrap" href="ferme-intelligente.html"><div class="kick">Next case study →</div><div class="t">Smart farm</div></a>
+</main>
+<footer><div class="wrap"><span>© 2026 Guy Roland Mombo Ndinga</span><a href="mailto:guyroland879@gmail.com">guyroland879@gmail.com</a></div></footer>
+<script src="../../projets/case.js?v=202612072025" defer></script>
+<script>document.querySelectorAll("[data-setlang]").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("lang",a.getAttribute("data-setlang"))}catch(e){}})});</script>
+</body>
+</html>

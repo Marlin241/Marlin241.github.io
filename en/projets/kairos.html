@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){var p="en",o="/projets/kairos.html",s=null;try{s=localStorage.getItem("lang")}catch(e){}var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]);var w=s||(l.some(function(x){return /^(fr|wo)/i.test(x)})?"fr":"en");if(w!==p)location.replace(o+location.hash);})();</script>
+<link rel="alternate" hreflang="fr" href="https://marlin241.github.io/projets/kairos.html">
+<link rel="alternate" hreflang="en" href="https://marlin241.github.io/en/projets/kairos.html">
+<link rel="alternate" hreflang="x-default" href="https://marlin241.github.io/en/projets/kairos.html">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kairos — case study · Guy Roland Mombo Ndinga</title>
+<meta name="description" content="The daily companion for the teens of AD Bethel church in Dakar: a Flutter app on Google Play, a FastAPI API and a Next.js web platform.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23FF5A1F'%3ERM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../projets/case.css?v=202612072025">
+</head>
+<body>
+<div class="bar" aria-hidden="true"></div>
+<header><div class="wrap"><a class="logo" href="../index.html">RM/</a><span style="display: inline-flex; gap: 22px; align-items: center"><a href="../index.html#projets">← ALL PROJECTS</a><span class="langsw" style="display: inline-flex; gap: 6px; color: #F2F0EA"><a href="/projets/kairos.html" data-setlang="fr" hreflang="fr" lang="fr" style="color: #F2F0EA; opacity: .45">FR</a><span aria-hidden="true" style="opacity: .45">/</span><a href="/en/projets/kairos.html" data-setlang="en" hreflang="en" lang="en" aria-current="true" style="color: #F2F0EA; opacity: 1">EN</a></span></span></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<div class="kick rv">Case study 01 · mobile app + web + api</div>
+<h1 class="rv" style="animation-delay:.1s">Kairos</h1>
+<p class="lead rv" style="animation-delay:.25s">The daily companion for the teens of AD Bethel church in Dakar: a Flutter app on Google Play, a FastAPI API and a Next.js web platform.</p>
+<dl class="meta rv" style="animation-delay:.4s"><div><dt>Role</dt><dd>Full-stack developer · Yokkute Labs</dd></div><div><dt>Client</dt><dd>AD Bethel Dakar</dd></div><div><dt>Stack</dt><dd>Flutter · Riverpod · GoRouter · FastAPI · JWT · Resend · Next.js</dd></div><div><dt>Status</dt><dd><span class="live">live · Google Play</span></dd></div></dl>
+<div class="links"><a class="btn primary" href="https://play.google.com/store/apps/details?id=sn.adbethel.kairos">See it on Google Play ↗</a></div>
+</div></div>
+<section><div class="wrap sec"><div><div class="kick">01 / Context</div><h2>The problem</h2></div><div class="sr"><p>AD Bethel church in Dakar wanted a simple tool to support its teenagers every day: read the Bible, access books and podcasts, follow meetings and record attendance.</p><p>Accounts are created by the leaders; each teen signs in with a temporary password that must be changed on first login. The app shows no ads and sells no data.</p></div></div></section>
+<section><div class="wrap sec"><div><div class="kick">02 / Delivery</div><h2>What I built</h2></div><div class="items sr"><div><h3>Flutter app</h3><p>Bible with highlights, notes and favourites; verses turned into images (story or square); a PDF/ePub reader that picks up where you left off; podcasts that keep playing with the screen off, with lock-screen controls; meetings and reminders; a QR attendance card; offline mode; light and dark themes; French and English.</p></div><div><h3>Leader space</h3><p>Attendance scanning, even offline; following the teens; organising meetings; sending announcements.</p></div><div><h3>FastAPI API</h3><p>JWT authentication, password reset, transactional e-mails sent with Resend.</p></div><div><h3>Next.js web platform</h3><p>A web version with an administration back office.</p></div></div></div></section>
+<section><div class="wrap"><div class="kick">03 / Architecture</div><h2 style="margin-bottom:36px">How the data flows</h2><div class="arch sr" role="img" aria-label="Diagram : Flutter app → Next.js web → FastAPI API · JWT → E-mails · Resend"><div class="node" style="--d: 3.6s; animation-delay: 0.00s">Flutter app</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.00s"></span></div><div class="node" style="--d: 3.6s; animation-delay: 0.90s">Next.js web</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.40s"></span></div><div class="node" style="--d: 3.6s; animation-delay: 1.80s">FastAPI API · JWT</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.80s"></span></div><div class="node" style="--d: 3.6s; animation-delay: 2.70s">E-mails · Resend</div></div></div></section>
+<section><div class="wrap"><div class="kick">Technical notes</div><h2 style="margin-bottom:36px">Under the hood</h2><div class="points"><div class="sr"><h3>First login</h3><p>Temporary password, mandatory change, then a JWT session.</p></div><div class="sr"><h3>Reading</h3><p>PDF and ePub in the app, with reading progress restored automatically.</p></div><div class="sr"><h3>Audio</h3><p>Podcasts play in the background and can be controlled from the lock screen.</p></div><div class="sr"><h3>Offline</h3><p>Bible versions, books and episodes can be downloaded; attendance can be scanned without a network.</p></div><div class="sr"><h3>Notifications</h3><p>Meeting reminders, daily reading, announcements: each one can be turned off.</p></div><div class="sr"><h3>Publishing</h3><p>The app is published and maintained on Google Play.</p></div></div></div></section>
+<section><div class="wrap sec"><div><div class="kick">04 / What&#39;s next</div></div><div><p>In progress: persistent login, silent book renewal, audio diagnostics and a profile screen.</p></div></div></section>
+<a class="next wrap" href="mediclapro.html"><div class="kick">Next case study →</div><div class="t">MediclaPro</div></a>
+</main>
+<footer><div class="wrap"><span>© 2026 Guy Roland Mombo Ndinga</span><a href="mailto:guyroland879@gmail.com">guyroland879@gmail.com</a></div></footer>
+<script src="../../projets/case.js?v=202612072025" defer></script>
+<script>document.querySelectorAll("[data-setlang]").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("lang",a.getAttribute("data-setlang"))}catch(e){}})});</script>
+</body>
+</html>
