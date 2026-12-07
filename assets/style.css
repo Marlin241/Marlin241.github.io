@@ -41,6 +41,17 @@ a{color:#F2F0EA;text-decoration:none}a:hover{color:#FF5A1F}
 #cursor{display:none}@media (pointer:fine){#cursor{display:block}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.scr:first-child,.pane:first-child,.log{opacity:1}}
 
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.ccard{position:relative;display:flex;flex-direction:column;gap:12px;min-height:300px;padding:26px;border:1px solid #222226;border-radius:20px;background:#0A0A0B;overflow:hidden;transition:border-color .4s,transform .5s cubic-bezier(.2,.7,.2,1),background .4s}
+.ccard::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--acc);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.ccard:hover{border-color:#3A3A40;transform:translateY(-6px);background:#0E0E10;color:#F2F0EA}.ccard:hover::after{width:100%}
+.cnum{font-family:Unbounded,sans-serif;font-weight:700;font-size:64px;line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px #2A2A2E;transition:-webkit-text-stroke-color .4s}
+.ccard:hover .cnum{-webkit-text-stroke-color:var(--acc)}
+.ckick{font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#85827B}
+.cname{font-family:Unbounded,sans-serif;font-weight:600;font-size:26px;letter-spacing:-.04em;line-height:1.05}
+.cline{font-size:15px;line-height:1.55;color:#9A978F}
+.cgo{margin-top:auto;font-family:'Geist Mono',monospace;font-size:12px;color:var(--acc)}
+.cgo span{display:inline-block;transition:translate .3s}.ccard:hover .cgo span{translate:6px 0}
 :root{--acc:#FF5A1F;color-scheme:dark}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 .skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#FF5A1F;color:#050505;padding:10px 14px;border-radius:8px}
@@ -52,6 +63,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .scene{padding:88px 6vw 72px!important;gap:28px!important}
 .pdesc{padding-left:0!important}
 .navl{display:none!important}
+.cgrid{grid-template-columns:1fr!important}
+.ccard{min-height:0!important}
 .cranetag{display:none!important}
 .inspector{height:118px!important}
 .pane{flex-direction:column;align-items:flex-start!important;justify-content:center;gap:6px!important;font-size:12.5px}

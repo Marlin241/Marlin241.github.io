@@ -13,7 +13,7 @@
 </head>
 <body>
 <a class="skip" href="#projets">Aller aux projets</a>
-<div style="--acc: var(--acc); background: #050505; color: #F2F0EA; font-family: Geist, system-ui, sans-serif; min-height: 100vh; overflow-x: clip">
+<div style="background: #050505; color: #F2F0EA; font-family: Geist, system-ui, sans-serif; min-height: 100vh; overflow-x: clip">
 <div id="cursor" data-ref="cursorRef" aria-hidden="true" style="position: fixed; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 1px solid var(--acc); border-radius: 50%; pointer-events: none; z-index: 70; transition: width .25s, height .25s, margin .25s, background .25s"></div>
 
 <header style="position: fixed; top: 0; left: 0; right: 0; z-index: 40; mix-blend-mode: difference">
@@ -22,6 +22,7 @@
 <div style="display: flex; flex-wrap: wrap; gap: 26px; align-items: center">
 <a href="#voyage" data-scramble class="navl" style="color: #FFFFFF">VOYAGE</a>
 <a href="#projets" data-scramble class="navl" style="color: #FFFFFF">PROJETS</a>
+<a href="#cas" data-scramble class="navl" style="color: #FFFFFF">CAS</a>
 <a href="#stack" data-scramble class="navl" style="color: #FFFFFF">STACK</a>
 <a href="#contact" data-scramble style="color: #FFFFFF">CONTACT</a>
 <span class="navl" aria-hidden="true" style="color: #FFFFFF">DKR <span data-ref="clockRef">--:--:--</span></span>
@@ -192,7 +193,7 @@
 <div data-scramble style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: var(--acc); cursor: default">05 / LIVRAISON</div>
 <h2 style="margin: 0; font-family: Unbounded, Geist, sans-serif; font-weight: 600; font-size: clamp(38px, 4.6vw, 72px); letter-spacing: -0.045em; line-height: 0.98">Et ça <em style="font-family: 'Instrument Serif', serif; font-weight: 400; color: var(--acc)">tourne</em> en vrai.</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.65; color: #9A978F"><strong style="color: #F2F0EA">Kairos</strong> — app Flutter publiée sur Google Play, avec son API FastAPI et sa plateforme web Next.js. <strong style="color: #F2F0EA">MediclaPro</strong> — boutique en production dont j&#39;ai fait tout le backend Medusa.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px"><a href="https://play.google.com/store/apps/details?id=sn.adbethel.kairos" class="mag" style="display: inline-block; background: #F2F0EA; color: #050505; padding: 13px 18px; border-radius: 999px; font-weight: 600; font-size: 14px">Kairos sur Google Play ↗</a><a href="https://mediclapro.sn" class="mag" style="display: inline-block; border: 1px solid #2A2A2E; padding: 13px 18px; border-radius: 999px; font-size: 14px">mediclapro.sn ↗</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><a href="https://play.google.com/store/apps/details?id=sn.adbethel.kairos" class="mag" style="display: inline-block; background: #F2F0EA; color: #050505; padding: 13px 18px; border-radius: 999px; font-weight: 600; font-size: 14px">Kairos sur Google Play ↗</a><a href="https://mediclapro.sn" class="mag" style="display: inline-block; border: 1px solid #2A2A2E; padding: 13px 18px; border-radius: 999px; font-size: 14px">mediclapro.sn ↗</a><a href="#cas" class="mag" style="display: inline-block; border: 1px solid #2A2A2E; padding: 13px 18px; border-radius: 999px; font-size: 14px">Études de cas ↓</a></div>
 </div>
 <div style="position: relative; flex: 2 1 520px; min-width: 0"><div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: center"><div class="phone-wrap" style="zoom: var(--pz, 1)"><div aria-label="Maquette animée de l'app Kairos : Bible, bibliothèque, podcasts, carte de présence" role="img" style="position: relative; width: 300px; height: 620px; flex: none; border-radius: 46px; background: #0B0B0C; border: 1px solid #2A2A2E; box-shadow: 0 0 0 8px #0E0E10, 0 0 0 9px #2A2A2E, 0 60px 120px -40px rgba(255,90,31,.25); overflow: hidden; color: #F2F0EA">
 <div style="position: absolute; top: 14px; left: 50%; width: 96px; height: 26px; margin-left: -48px; border-radius: 14px; background: #000; z-index: 2"></div>
@@ -244,10 +245,21 @@
 <div class="marq"><span style="padding-right: 60px">SCRAPE</span><span style="padding-right: 60px; color: transparent; -webkit-text-stroke: 1px #3A3A40">CLEAN</span><span style="padding-right: 60px; color: var(--acc)">EMBED</span><span style="padding-right: 60px; color: transparent; -webkit-text-stroke: 1px #3A3A40">SERVE</span><span style="padding-right: 60px">SHIP</span><span style="padding-right: 60px; color: transparent; -webkit-text-stroke: 1px #3A3A40">REPEAT</span><span style="padding-right: 60px">SCRAPE</span><span style="padding-right: 60px; color: transparent; -webkit-text-stroke: 1px #3A3A40">CLEAN</span><span style="padding-right: 60px; color: var(--acc)">EMBED</span><span style="padding-right: 60px; color: transparent; -webkit-text-stroke: 1px #3A3A40">SERVE</span><span style="padding-right: 60px">SHIP</span><span style="padding-right: 60px; color: transparent; -webkit-text-stroke: 1px #3A3A40">REPEAT</span></div>
 </div>
 
+<section id="cas" style="max-width: 1320px; margin: 0 auto; padding: 140px 4vw 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div data-scramble style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: var(--acc); cursor: default">06 / ÉTUDES DE CAS</div>
+<h2 class="reveal" style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: clamp(40px, 5.4vw, 84px); letter-spacing: -0.05em; line-height: 0.95">Dans les <em style="font-family: 'Instrument Serif', serif; font-weight: 400; letter-spacing: -0.02em; color: var(--acc)">coulisses.</em></h2>
+</div>
+<p style="margin: 0; max-width: 340px; font-family: 'Geist Mono', monospace; font-size: 12px; line-height: 1.7; color: #85827B">Le contexte, ce que j&#39;ai construit, l&#39;architecture et les choix techniques, projet par projet.</p>
+</div>
+<div class="cgrid"><a class="ccard reveal" href="projets/kairos.html"><span class="cnum">01</span><span class="ckick">app mobile + web + api</span><span class="cname">Kairos</span><span class="cline">App Flutter publiée sur Google Play, API FastAPI, plateforme web Next.js.</span><span class="cgo">Lire l&#39;étude de cas <span aria-hidden="true">→</span></span></a><a class="ccard reveal" href="projets/mediclapro.html"><span class="cnum">02</span><span class="ckick">e-commerce · backend</span><span class="cname">MediclaPro</span><span class="cline">Tout le backend Medusa d&#39;une boutique médicale en production.</span><span class="cgo">Lire l&#39;étude de cas <span aria-hidden="true">→</span></span></a><a class="ccard reveal" href="projets/biblioticket.html"><span class="cnum">03</span><span class="ckick">ci/cd · kubernetes</span><span class="cname">BiblioTicket</span><span class="cline">Chaque merge testé, empaqueté et redéployé sans interruption.</span><span class="cgo">Lire l&#39;étude de cas <span aria-hidden="true">→</span></span></a><a class="ccard reveal" href="projets/u-sen.html"><span class="cnum">04</span><span class="ckick">data engineering</span><span class="cname">U-Sen</span><span class="cline">Les données de l&#39;ANAQ-SUP transformées en catalogue par Airflow.</span><span class="cgo">Lire l&#39;étude de cas <span aria-hidden="true">→</span></span></a><a class="ccard reveal" href="projets/ferme-intelligente.html"><span class="cnum">05</span><span class="ckick">big data · temps réel</span><span class="cname">Ferme intelligente</span><span class="cline">Capteurs, Kafka, Spark, Airflow : jusqu&#39;au dashboard.</span><span class="cgo">Lire l&#39;étude de cas <span aria-hidden="true">→</span></span></a></div>
+</section>
+
 <section id="projets" style="max-width: 1320px; margin: 0 auto; padding: 140px 4vw 60px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 48px">
 <div style="display: flex; flex-direction: column; gap: 20px">
-<div data-scramble style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: var(--acc); cursor: default">06 / INDEX</div>
+<div data-scramble style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: var(--acc); cursor: default">07 / INDEX</div>
 <h2 class="reveal" style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: clamp(40px, 5.4vw, 84px); letter-spacing: -0.05em; line-height: 0.95">Tous les projets.</h2>
 </div>
 <p style="margin: 0; max-width: 340px; font-family: 'Geist Mono', monospace; font-size: 12px; line-height: 1.7; color: #85827B">11 entrées · cliquez une ligne pour l'ouvrir. Statuts réels : rien n'est gonflé.</p>
@@ -370,7 +382,7 @@
 <section id="stack" style="max-width: 1320px; margin: 0 auto; padding: 120px 4vw 60px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px">
 <div style="display: flex; flex-direction: column; gap: 20px">
-<div data-scramble style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: var(--acc); cursor: default">07 / STACK</div>
+<div data-scramble style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: var(--acc); cursor: default">08 / STACK</div>
 <h2 class="reveal" style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: clamp(40px, 5.4vw, 84px); letter-spacing: -0.05em; line-height: 0.95">Tableau périodique <em style="font-family: 'Instrument Serif', serif; font-weight: 400; letter-spacing: -0.02em; color: var(--acc)">de ma stack.</em></h2>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px 18px; max-width: 420px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #9A978F"><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 2px; background: #FF8FB1"></span>langages</span><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 2px; background: #4D7CFF"></span>data</span><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 2px; background: #FF5A1F"></span>ia</span><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 2px; background: #F2F0EA"></span>backend</span><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 2px; background: #B8A6FF"></span>front</span><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 2px; background: #3DDC97"></span>ops</span><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 2px; background: #FFC233"></span>sécu</span></div>
@@ -435,7 +447,7 @@
 
 <section id="contact" style="max-width: 1320px; margin: 0 auto; padding: 140px 4vw 120px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
 <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
-<div data-scramble style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: var(--acc); cursor: default">08 / CONTACT</div>
+<div data-scramble style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: var(--acc); cursor: default">09 / CONTACT</div>
 <h2 class="reveal" style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(48px, 7vw, 112px); letter-spacing: -0.06em; line-height: 0.92">Fin du<br>voyage.<br><span style="color: var(--acc)">Écrivez-moi.</span></h2>
 <a href="mailto:guyroland879@gmail.com" class="mag" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 16px; background: var(--acc); color: #050505; padding: 20px 28px; border-radius: 999px; font-weight: 600; font-size: 18px">guyroland879@gmail.com <span aria-hidden="true">→</span></a>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
