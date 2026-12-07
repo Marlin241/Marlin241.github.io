@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kairos — étude de cas · Guy Roland Mombo Ndinga</title>
+<meta name="description" content="Le compagnon quotidien des ados de l&#x27;église AD Bethel Dakar : une app Flutter publiée sur Google Play, une API FastAPI et une plateforme web Next.js.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23FF5A1F'%3ERM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<div class="bar" aria-hidden="true"></div>
+<header><div class="wrap"><a class="logo" href="../index.html">RM/</a><span><a href="../index.html#projets">← TOUS LES PROJETS</a></span></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<div class="kick rv">Étude de cas 01 · app mobile + web + api</div>
+<h1 class="rv" style="animation-delay:.1s">Kairos</h1>
+<p class="lead rv" style="animation-delay:.25s">Le compagnon quotidien des ados de l'église AD Bethel Dakar : une app Flutter publiée sur Google Play, une API FastAPI et une plateforme web Next.js.</p>
+<dl class="meta rv" style="animation-delay:.4s"><div><dt>Rôle</dt><dd>Développeur full-stack · Yokkute Labs</dd></div><div><dt>Client</dt><dd>AD Bethel Dakar</dd></div><div><dt>Stack</dt><dd>Flutter · Riverpod · GoRouter · FastAPI · JWT · Resend · Next.js</dd></div><div><dt>Statut</dt><dd><span class="live">live · Google Play</span></dd></div></dl>
+<div class="links"><a class="btn primary" href="https://play.google.com/store/apps/details?id=sn.adbethel.kairos">Voir sur Google Play ↗</a></div>
+</div></div>
+<section><div class="wrap sec"><div><div class="kick">01 / Contexte</div><h2>Le problème</h2></div><div class="sr"><p>L'église AD Bethel Dakar voulait un outil simple pour accompagner ses ados au quotidien : lire la Bible, accéder à des livres et des podcasts, suivre les réunions et pointer les présences.</p><p>Les comptes sont créés par les responsables ; chaque ado se connecte avec un mot de passe temporaire qu'il change à la première connexion. L'app n'affiche aucune publicité et ne revend aucune donnée.</p></div></div></section>
+<section><div class="wrap sec"><div><div class="kick">02 / Réalisation</div><h2>Ce que j'ai construit</h2></div><div class="items sr"><div><h3>App Flutter</h3><p>Bible avec surlignage, notes et favoris ; versets transformés en image (story ou carré) ; lecteur PDF/ePub qui reprend là où on s'est arrêté ; podcasts écran éteint avec contrôles sur l'écran verrouillé ; réunions et rappels ; carte de présence QR ; mode hors-ligne ; thème clair/sombre ; français et anglais.</p></div><div><h3>Espace responsable</h3><p>Scan des présences, même hors-ligne ; suivi des ados ; organisation des réunions ; envoi d'annonces.</p></div><div><h3>API FastAPI</h3><p>Authentification JWT, réinitialisation de mot de passe, e-mails transactionnels envoyés avec Resend.</p></div><div><h3>Plateforme web Next.js</h3><p>Version web avec un back-office d'administration.</p></div></div></div></section>
+<section><div class="wrap"><div class="kick">03 / Architecture</div><h2 style="margin-bottom:36px">Le chemin des données</h2><div class="arch sr" role="img" aria-label="Schéma : App Flutter → Web Next.js → API FastAPI · JWT → E-mails · Resend"><div class="node" style="--d: 3.6s; animation-delay: 0.00s">App Flutter</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.00s"></span></div><div class="node" style="--d: 3.6s; animation-delay: 0.90s">Web Next.js</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.40s"></span></div><div class="node" style="--d: 3.6s; animation-delay: 1.80s">API FastAPI · JWT</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.80s"></span></div><div class="node" style="--d: 3.6s; animation-delay: 2.70s">E-mails · Resend</div></div></div></section>
+<section><div class="wrap"><div class="kick">Points techniques</div><h2 style="margin-bottom:36px">Sous le capot</h2><div class="points"><div class="sr"><h3>Première connexion</h3><p>Mot de passe temporaire, changement obligatoire, puis session JWT.</p></div><div class="sr"><h3>Lecture</h3><p>PDF et ePub dans l&#39;app, avec reprise automatique de la progression.</p></div><div class="sr"><h3>Audio</h3><p>Podcasts en arrière-plan, contrôlables depuis l&#39;écran verrouillé.</p></div><div class="sr"><h3>Hors-ligne</h3><p>Versions de la Bible, livres et épisodes téléchargeables ; scan des présences sans réseau.</p></div><div class="sr"><h3>Notifications</h3><p>Rappels de réunion, lecture du jour, annonces : chacune désactivable.</p></div><div class="sr"><h3>Publication</h3><p>App publiée et maintenue sur Google Play.</p></div></div></div></section>
+<section><div class="wrap sec"><div><div class="kick">04 / Et ensuite</div></div><div><p>Chantiers en cours : connexion persistante, renouvellement silencieux des livres, diagnostics audio et écran de profil.</p></div></div></section>
+<a class="next wrap" href="mediclapro.html"><div class="kick">Étude de cas suivante →</div><div class="t">MediclaPro</div></a>
+</main>
+<footer><div class="wrap"><span>© 2026 Guy Roland Mombo Ndinga</span><a href="mailto:guyroland879@gmail.com">guyroland879@gmail.com</a></div></footer>
+<script src="case.js" defer></script>
+</body>
+</html>

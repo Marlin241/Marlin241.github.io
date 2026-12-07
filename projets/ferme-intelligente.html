@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ferme intelligente — étude de cas · Guy Roland Mombo Ndinga</title>
+<meta name="description" content="Un pipeline Big Data de bout en bout : des robots simulés envoient leurs capteurs en temps réel jusqu&#x27;au tableau de bord de l&#x27;agriculteur.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23FF5A1F'%3ERM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<div class="bar" aria-hidden="true"></div>
+<header><div class="wrap"><a class="logo" href="../index.html">RM/</a><span><a href="../index.html#projets">← TOUS LES PROJETS</a></span></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<div class="kick rv">Étude de cas 05 · big data · temps réel</div>
+<h1 class="rv" style="animation-delay:.1s">Ferme intelligente</h1>
+<p class="lead rv" style="animation-delay:.25s">Un pipeline Big Data de bout en bout : des robots simulés envoient leurs capteurs en temps réel jusqu'au tableau de bord de l'agriculteur.</p>
+<dl class="meta rv" style="animation-delay:.4s"><div><dt>Contexte</dt><dd>Projet académique</dd></div><div><dt>Stack</dt><dd>Webots · Kafka · MinIO · Spark · Airflow · Dash / Plotly · Docker</dd></div><div><dt>Statut</dt><dd>académique</dd></div></dl>
+<div class="links"><a class="btn primary" href="https://github.com/Marlin241/smart_agriculture">Code sur GitHub ↗</a></div>
+</div></div>
+<section><div class="wrap sec"><div><div class="kick">01 / Contexte</div><h2>Le problème</h2></div><div class="sr"><p>Le projet simule une exploitation de 4 champs (blé, maïs, tournesol, soja). Des robots virtuels mesurent la température, l'humidité, les nutriments (NPK) et le stress des cultures.</p><p>Tout tourne dans Docker, sauf la simulation Webots.</p></div></div></section>
+<section><div class="wrap sec"><div><div class="kick">02 / Réalisation</div><h2>Ce que j'ai construit</h2></div><div class="items sr"><div><h3>Streaming</h3><p>Les robots publient leurs mesures en JSON sur le topic Kafka sensor_data.</p></div><div><h3>Stockage brut</h3><p>Un consumer Kafka écrit les données en Parquet dans un bucket MinIO « raw ».</p></div><div><h3>Traitement</h3><p>Toutes les heures, Airflow déclenche un job Spark qui nettoie et enrichit les données (alertes, score de stress) vers le bucket « clean ».</p></div><div><h3>Restitution</h3><p>Un dashboard Dash / Plotly, rafraîchi toutes les 5 minutes, présente l&#39;état des champs.</p></div></div></div></section>
+<section><div class="wrap"><div class="kick">03 / Architecture</div><h2 style="margin-bottom:36px">Le chemin des données</h2><div class="arch sr" role="img" aria-label="Schéma : Robots Webots → Kafka → Parquet · MinIO raw → Spark → MinIO clean → Dashboard Dash"><div class="node" style="--d: 5.4s; animation-delay: 0.00s">Robots Webots</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.00s"></span></div><div class="node" style="--d: 5.4s; animation-delay: 0.90s">Kafka</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.40s"></span></div><div class="node" style="--d: 5.4s; animation-delay: 1.80s">Parquet · MinIO raw</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.80s"></span></div><div class="node" style="--d: 5.4s; animation-delay: 2.70s">Spark</div><div class="wire" aria-hidden="true"><span style="animation-delay: 1.20s"></span></div><div class="node" style="--d: 5.4s; animation-delay: 3.60s">MinIO clean</div><div class="wire" aria-hidden="true"><span style="animation-delay: 1.60s"></span></div><div class="node" style="--d: 5.4s; animation-delay: 4.50s">Dashboard Dash</div></div></div></section>
+<section><div class="wrap"><div class="kick">Points techniques</div><h2 style="margin-bottom:36px">Sous le capot</h2><div class="points"><div class="sr"><h3>Temps réel et batch</h3><p>Kafka pour le flux continu, Spark planifié par Airflow pour le traitement lourd.</p></div><div class="sr"><h3>Stockage objet</h3><p>MinIO, compatible S3, sépare données brutes et données propres.</p></div><div class="sr"><h3>Orchestration</h3><p>4 DAGs Airflow pilotent les traitements.</p></div></div></div></section>
+
+<a class="next wrap" href="kairos.html"><div class="kick">Étude de cas suivante →</div><div class="t">Kairos</div></a>
+</main>
+<footer><div class="wrap"><span>© 2026 Guy Roland Mombo Ndinga</span><a href="mailto:guyroland879@gmail.com">guyroland879@gmail.com</a></div></footer>
+<script src="case.js" defer></script>
+</body>
+</html>

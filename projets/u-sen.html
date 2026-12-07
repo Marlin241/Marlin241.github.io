@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>U-Sen — étude de cas · Guy Roland Mombo Ndinga</title>
+<meta name="description" content="Le catalogue des établissements du supérieur accrédités au Sénégal : un pipeline Airflow qui transforme les données publiques de l&#x27;ANAQ-SUP en fiches complètes.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23FF5A1F'%3ERM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<div class="bar" aria-hidden="true"></div>
+<header><div class="wrap"><a class="logo" href="../index.html">RM/</a><span><a href="../index.html#projets">← TOUS LES PROJETS</a></span></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<div class="kick rv">Étude de cas 04 · data engineering</div>
+<h1 class="rv" style="animation-delay:.1s">U-Sen</h1>
+<p class="lead rv" style="animation-delay:.25s">Le catalogue des établissements du supérieur accrédités au Sénégal : un pipeline Airflow qui transforme les données publiques de l'ANAQ-SUP en fiches complètes.</p>
+<dl class="meta rv" style="animation-delay:.4s"><div><dt>Rôle</dt><dd>Conception et développement</dd></div><div><dt>Stack</dt><dd>Airflow · Python · Flask · PostgreSQL · Docker Compose</dd></div><div><dt>Statut</dt><dd>en développement</dd></div></dl>
+
+</div></div>
+<section><div class="wrap sec"><div><div class="kick">01 / Contexte</div><h2>Le problème</h2></div><div class="sr"><p>Les informations sur les établissements accrédités existent, mais elles sont dispersées et difficiles à exploiter pour un étudiant qui cherche une formation.</p><p>U-Sen les rassemble dans un catalogue propre et interrogeable.</p></div></div></section>
+<section><div class="wrap sec"><div><div class="kick">02 / Réalisation</div><h2>Ce que j'ai construit</h2></div><div class="items sr"><div><h3>Collecte</h3><p>Un DAG Airflow récupère les données publiées par l&#39;ANAQ-SUP.</p></div><div><h3>Enrichissement</h3><p>Un module complète chaque fiche : site web, logo et bannière de l&#39;établissement.</p></div><div><h3>Stockage et API</h3><p>Les données nettoyées sont stockées dans PostgreSQL et servies par une API Flask.</p></div><div><h3>Conteneurisation</h3><p>L&#39;ensemble tourne avec Docker Compose.</p></div></div></div></section>
+<section><div class="wrap"><div class="kick">03 / Architecture</div><h2 style="margin-bottom:36px">Le chemin des données</h2><div class="arch sr" role="img" aria-label="Schéma : ANAQ-SUP (web) → DAG Airflow → Nettoyage → Enrichissement → PostgreSQL → API Flask"><div class="node" style="--d: 5.4s; animation-delay: 0.00s">ANAQ-SUP (web)</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.00s"></span></div><div class="node" style="--d: 5.4s; animation-delay: 0.90s">DAG Airflow</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.40s"></span></div><div class="node" style="--d: 5.4s; animation-delay: 1.80s">Nettoyage</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.80s"></span></div><div class="node" style="--d: 5.4s; animation-delay: 2.70s">Enrichissement</div><div class="wire" aria-hidden="true"><span style="animation-delay: 1.20s"></span></div><div class="node" style="--d: 5.4s; animation-delay: 3.60s">PostgreSQL</div><div class="wire" aria-hidden="true"><span style="animation-delay: 1.60s"></span></div><div class="node" style="--d: 5.4s; animation-delay: 4.50s">API Flask</div></div></div></section>
+<section><div class="wrap"><div class="kick">Points techniques</div><h2 style="margin-bottom:36px">Sous le capot</h2><div class="points"><div class="sr"><h3>Orchestration</h3><p>Airflow planifie et rejoue la collecte, étape par étape.</p></div><div class="sr"><h3>Qualité des données</h3><p>Nettoyage et normalisation avant toute écriture en base.</p></div><div class="sr"><h3>Données enrichies</h3><p>Chaque établissement gagne une identité visuelle et un lien vers son site.</p></div></div></div></section>
+<section><div class="wrap sec"><div><div class="kick">04 / Et ensuite</div></div><div><p>Le projet est en développement : il n'est pas encore en production.</p></div></div></section>
+<a class="next wrap" href="ferme-intelligente.html"><div class="kick">Étude de cas suivante →</div><div class="t">Ferme intelligente</div></a>
+</main>
+<footer><div class="wrap"><span>© 2026 Guy Roland Mombo Ndinga</span><a href="mailto:guyroland879@gmail.com">guyroland879@gmail.com</a></div></footer>
+<script src="case.js" defer></script>
+</body>
+</html>

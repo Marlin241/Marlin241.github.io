@@ -1,0 +1,47 @@
+name: Déploiement GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Vérifier la syntaxe JavaScript
+        run: |
+          node --check assets/app.js
+          node --check projets/case.js
+      - name: Vérifier que les pages et liens internes existent
+        run: |
+          for f in index.html projets/*.html; do test -s "$f" || { echo "Fichier vide : $f"; exit 1; }; done
+          grep -o 'href="projets/[a-z-]*\.html"' index.html | sed 's/href="//;s/"//' | sort -u | while read p; do test -f "$p" || { echo "Lien cassé : $p"; exit 1; }; done
+
+  deployer:
+    needs: verifier
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploiement
+        uses: actions/deploy-pages@v4

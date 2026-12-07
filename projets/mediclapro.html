@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MediclaPro — étude de cas · Guy Roland Mombo Ndinga</title>
+<meta name="description" content="Une plateforme e-commerce du domaine médical, en production. J&#x27;ai réalisé l&#x27;intégralité du backend en Node.js / TypeScript sur Medusa.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23FF5A1F'%3ERM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<div class="bar" aria-hidden="true"></div>
+<header><div class="wrap"><a class="logo" href="../index.html">RM/</a><span><a href="../index.html#projets">← TOUS LES PROJETS</a></span></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<div class="kick rv">Étude de cas 02 · e-commerce · backend</div>
+<h1 class="rv" style="animation-delay:.1s">MediclaPro</h1>
+<p class="lead rv" style="animation-delay:.25s">Une plateforme e-commerce du domaine médical, en production. J'ai réalisé l'intégralité du backend en Node.js / TypeScript sur Medusa.</p>
+<dl class="meta rv" style="animation-delay:.4s"><div><dt>Rôle</dt><dd>Backend complet · contribution au front</dd></div><div><dt>Équipe</dt><dd>Yokkute Labs</dd></div><div><dt>Stack</dt><dd>Node.js · TypeScript · Medusa</dd></div><div><dt>Statut</dt><dd><span class="live">production</span></dd></div></dl>
+<div class="links"><a class="btn primary" href="https://mediclapro.sn">mediclapro.sn ↗</a></div>
+</div></div>
+<section><div class="wrap sec"><div><div class="kick">01 / Contexte</div><h2>Le problème</h2></div><div class="sr"><p>Yokkute Labs, l'agence que je co-dirige, accompagne les PME dans leur digitalisation. MediclaPro est la plateforme e-commerce que nous avons livrée pour le domaine médical.</p><p>J'ai pris en charge tout le backend ; un coéquipier a réalisé l'essentiel du frontend, auquel j'ai aussi contribué.</p></div></div></section>
+<section><div class="wrap sec"><div><div class="kick">02 / Réalisation</div><h2>Ce que j'ai construit</h2></div><div class="items sr"><div><h3>Catalogue</h3><p>Produits et collections exposés par l&#39;API de la boutique.</p></div><div><h3>Panier</h3><p>Création et mise à jour des paniers, ajout et retrait d&#39;articles.</p></div><div><h3>Commandes</h3><p>Du panier validé à la commande enregistrée.</p></div><div><h3>Comptes clients</h3><p>Inscription, connexion et historique.</p></div></div></div></section>
+<section><div class="wrap"><div class="kick">03 / Architecture</div><h2 style="margin-bottom:36px">Le chemin des données</h2><div class="arch sr" role="img" aria-label="Schéma : Vitrine (front) → API Store · Medusa → Catalogue · Panier → Commandes · Clients"><div class="node" style="--d: 3.6s; animation-delay: 0.00s">Vitrine (front)</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.00s"></span></div><div class="node" style="--d: 3.6s; animation-delay: 0.90s">API Store · Medusa</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.40s"></span></div><div class="node" style="--d: 3.6s; animation-delay: 1.80s">Catalogue · Panier</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.80s"></span></div><div class="node" style="--d: 3.6s; animation-delay: 2.70s">Commandes · Clients</div></div></div></section>
+<section><div class="wrap"><div class="kick">Points techniques</div><h2 style="margin-bottom:36px">Sous le capot</h2><div class="points"><div class="sr"><h3>Pourquoi Medusa</h3><p>Un moteur e-commerce headless en Node.js : les briques catalogue, panier et commande existent, je les configure et je les étends.</p></div><div class="sr"><h3>TypeScript</h3><p>Tout le backend est typé, du modèle de données aux routes.</p></div><div class="sr"><h3>API REST</h3><p>Le front consomme les routes de la boutique, par exemple <code>POST /store/carts/:id/line-items</code>.</p></div><div class="sr"><h3>Mise en production</h3><p>Plateforme en ligne sur mediclapro.sn.</p></div></div></div></section>
+
+<a class="next wrap" href="biblioticket.html"><div class="kick">Étude de cas suivante →</div><div class="t">BiblioTicket</div></a>
+</main>
+<footer><div class="wrap"><span>© 2026 Guy Roland Mombo Ndinga</span><a href="mailto:guyroland879@gmail.com">guyroland879@gmail.com</a></div></footer>
+<script src="case.js" defer></script>
+</body>
+</html>
