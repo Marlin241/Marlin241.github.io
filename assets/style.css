@@ -29,6 +29,13 @@ a{color:#F2F0EA;text-decoration:none}a:hover{color:#FF5A1F}
 .log{opacity:0;animation:log 8s ease-out infinite both}
 .pane{position:absolute;inset:0;display:flex;align-items:center;gap:20px;opacity:0;animation:pane 10s cubic-bezier(.2,.7,.2,1) infinite both}
 .node{animation:nodehi 10s linear infinite both}
+.hudline{cursor:pointer}.hudline::after{content:"";position:absolute;left:0;right:0;top:-12px;height:24px}
+.tick{position:absolute;z-index:2;top:-14px;width:28px;height:28px;margin-left:-14px;padding:0;border:0;background:transparent;cursor:pointer;color:#F2F0EA;font:inherit}
+.tick::before{content:"";position:absolute;left:13px;top:10px;width:1px;height:8px;background:#85827B;transition:all .25s}
+.tick:hover::before,.tick.on::before{background:var(--acc);height:14px;top:7px;width:3px;left:12px}
+.tick>span{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:6px 10px;border:1px solid #2A2A2E;border-radius:8px;background:#0A0A0B;opacity:0;translate:0 6px;transition:opacity .2s,translate .2s;pointer-events:none}
+.tick:hover>span,.tick:focus-visible>span{opacity:1;translate:0 0}
+.tick:last-child>span{left:auto;right:0;transform:none}.tick:first-of-type>span{left:0;transform:none}
 .mag{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .marq{display:flex;width:max-content;animation:marq 40s linear infinite}
 .el{position:relative;aspect-ratio:1;padding:12px;border:1px solid #1E1E22;background:#0A0A0B;display:flex;flex-direction:column;justify-content:space-between;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,background .35s}

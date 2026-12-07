@@ -82,6 +82,13 @@ if (!reduce) this.raf7 = requestAnimationFrame(loop);
 };
 this.raf7 = requestAnimationFrame(loop);
 }
+goScene(i) {
+const j = this.jEl;
+if (!j) return;
+const r = j.getBoundingClientRect();
+const total = Math.max(1, r.height - window.innerHeight);
+window.scrollTo({ top: window.scrollY + r.top + total * (i / 4) + 2, behavior: 'smooth' });
+}
 startJourney() {
 if (this.jOn) return;
 this.jOn = true;
@@ -102,6 +109,7 @@ tr.style.transform = 'translate3d(' + (-q * dist) + 'px,0,0)';
 if (this.hudFill) this.hudFill.style.width = (q * 100) + '%';
 if (this.hudDot) this.hudDot.style.left = (q * 100) + '%';
 const i = Math.min(4, Math.round(q * 4));
+if (i !== last) { if (!this.ticks) this.ticks = Array.prototype.slice.call(document.querySelectorAll('.tick')); this.ticks.forEach((b, k) => { b.classList.toggle('on', k === i); if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); }
 if (i !== last && this.hudLabel) { last = i; this.hudLabel.textContent = TR('PAQUET 0x7F3A · ', 'PACKET 0x7F3A · ') + (i + 1) + '/5 ' + names[i]; }
 } else if (tr && tr.style.transform) tr.style.transform = '';
 this.raf6 = requestAnimationFrame(loop);
@@ -409,6 +417,8 @@ if (hot !== this.hot) { this.hot = hot; c.style.width = c.style.height = hot ? '
 },
 scramble: (e) => this.scrambleEl(e.currentTarget, 450),
 mag: (e) => { const el = e.currentTarget; const r = el.getBoundingClientRect(); const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2); el.style.transform = 'translate(' + dx * 0.25 + 'px,' + dy * 0.35 + 'px)'; },
+goScene: (e) => { e.stopPropagation(); this.goScene(+e.currentTarget.dataset.scene); },
+lineClick: (e) => { const r = e.currentTarget.getBoundingClientRect(); this.goScene(Math.max(0, Math.min(4, Math.round((e.clientX - r.left) / r.width * 4)))); },
 magOut: (e) => { e.currentTarget.style.transform = ''; }
 };
 }
@@ -451,6 +461,8 @@ if (termIn) {
   termIn.addEventListener('input', (e) => { C.state.input = e.target.value; });
   termIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); C.runCmd(termIn.value); } });
 }
+$$('.tick').forEach((b) => b.addEventListener('click', v.goScene));
+const hl = $('.hudline'); if (hl) hl.addEventListener('click', v.lineClick);
 $$('[data-cmd]').forEach((b) => b.addEventListener('click', () => C.runCmd(b.dataset.cmd)));
 C.componentDidMount();
 })();

@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23FF5A1F'%3ERM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=202612072025">
+<link rel="stylesheet" href="assets/style.css?v=202612072027">
 </head>
 <body>
 <a class="skip" href="#projets">Aller aux projets</a>
@@ -235,14 +235,14 @@
 </div>
 
 </div>
-<div aria-hidden="true" data-dyn-prefix="hudStyle" style="display: none; position: absolute; left: 4vw; right: 4vw; bottom: 26px; align-items: center; gap: 24px; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #85827B">
+<div role="navigation" aria-label="Scènes du voyage" data-dyn-prefix="hudStyle" style="display: none; position: absolute; z-index: 5; left: 4vw; right: 4vw; bottom: 26px; align-items: center; gap: 24px; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #85827B">
 <span data-ref="hudLabelRef" style="flex: 0 0 280px; color: #F2F0EA">PAQUET 0x7F3A · 1/5 ORIGINE</span>
-<div style="position: relative; flex: 1; height: 1px; background: #2A2A2E">
+<div class="hudline" style="position: relative; flex: 1; height: 1px; background: #2A2A2E">
 <div data-ref="hudFillRef" style="position: absolute; left: 0; top: 0; height: 1px; width: 0; background: var(--acc)"></div>
-<span data-ref="hudDotRef" style="position: absolute; top: -4px; left: 0; width: 9px; height: 9px; margin-left: -4px; border-radius: 2px; background: var(--acc); box-shadow: 0 0 14px var(--acc)"></span>
-<span style="position: absolute; left: 0; top: -3px; width: 1px; height: 7px; background: #85827B"></span><span style="position: absolute; left: 25%; top: -3px; width: 1px; height: 7px; background: #85827B"></span><span style="position: absolute; left: 50%; top: -3px; width: 1px; height: 7px; background: #85827B"></span><span style="position: absolute; left: 75%; top: -3px; width: 1px; height: 7px; background: #85827B"></span><span style="position: absolute; right: 0; top: -3px; width: 1px; height: 7px; background: #85827B"></span>
+<span data-ref="hudDotRef" aria-hidden="true" style="position: absolute; top: -4px; pointer-events: none; left: 0; width: 9px; height: 9px; margin-left: -4px; border-radius: 2px; background: var(--acc); box-shadow: 0 0 14px var(--acc)"></span>
+<button type="button" class="tick" data-scene="0" aria-label="1/5 ORIGINE" style="left: 0%"><span>1/5 ORIGINE</span></button><button type="button" class="tick" data-scene="1" aria-label="2/5 COLLECTE" style="left: 25%"><span>2/5 COLLECTE</span></button><button type="button" class="tick" data-scene="2" aria-label="3/5 INTELLIGENCE" style="left: 50%"><span>3/5 INTELLIGENCE</span></button><button type="button" class="tick" data-scene="3" aria-label="4/5 INFRASTRUCTURE" style="left: 75%"><span>4/5 INFRASTRUCTURE</span></button><button type="button" class="tick" data-scene="4" aria-label="5/5 LIVRAISON" style="left: 100%"><span>5/5 LIVRAISON</span></button>
 </div>
-<span style="flex: none">FAITES DÉFILER →</span>
+<span style="flex: none">CLIQUEZ OU FAITES DÉFILER →</span>
 </div>
 </div>
 </section>
@@ -485,7 +485,7 @@
 <div aria-hidden="true" style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 17vw; line-height: 0.78; letter-spacing: -0.07em; color: #0E0E10; white-space: nowrap; padding: 0 2vw; margin-bottom: -2vw">ROLAND</div>
 </footer>
 </div>
-<script src="assets/app.js?v=202612072025" defer></script>
+<script src="assets/app.js?v=202612072027" defer></script>
 <script>document.querySelectorAll("[data-setlang]").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("lang",a.getAttribute("data-setlang"))}catch(e){}})});</script>
 </body>
 </html>
