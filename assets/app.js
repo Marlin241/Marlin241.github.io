@@ -268,7 +268,13 @@ const pad = (x, n) => (x + '                              ').slice(0, n);
 if (c === 'clear') lines = [];
 else if (c === 'help') {
 out(TR('commandes disponibles :', 'available commands:'));
-[['whoami', TR('qui je suis', 'who I am')], [TR('projets', 'projects'), TR('ce que j\'ai livré', 'what I have shipped')], ['stack', TR('mes outils', 'my tools')], ['contact', TR('me joindre', 'get in touch')], ['ls', TR('explorer', 'explore')], ['clear', TR('nettoyer l\'écran', 'clear the screen')]].forEach((r) => out('  ' + pad(r[0], 10) + r[1]));
+[['battle', TR('arène : battle royale des IA', 'arena: AI battle royale')], ['battle stack', TR('la même, entre les outils de ma stack', 'the same, between my stack\'s tools')], ['whoami', TR('qui je suis', 'who I am')], [TR('projets', 'projects'), TR('ce que j\'ai livré', 'what I have shipped')], ['stack', TR('mes outils', 'my tools')], ['contact', TR('me joindre', 'get in touch')], ['ls', TR('explorer', 'explore')], ['clear', TR('nettoyer l\'écran', 'clear the screen')]].forEach((r) => out('  ' + pad(r[0], 14) + r[1]));
+}
+else if (c === 'battle' || c === 'bataille' || c.indexOf('battle ') === 0 || c.indexOf('bataille ') === 0) {
+const mode = c.indexOf('stack') >= 0 ? 'stack' : 'ai';
+this.setState({ lines: lines, input: '' });
+if (window.RMBattle) window.RMBattle.inTerminal(mode, (t, col) => this.termPrint(t, col), () => this.termPrint(TR('→ version animée : bouton ARÈNE dans le menu', '→ animated version: ARENA button in the menu'), '#85827B'));
+return;
 }
 else if (c === 'whoami') out(TR('Guy Roland Mombo Ndinga — étudiant en L3 Big Data au DIT (Dakar), développeur full-stack, co-fondateur de Yokkute Labs.', 'Guy Roland Mombo Ndinga — final-year Big Data student at DIT (Dakar), full-stack developer, co-founder of Yokkute Labs.'));
 else if (c === 'projets' || c === 'projects' || c === 'ls projets' || c === 'ls projects') {
@@ -283,8 +289,14 @@ else out(TR('commande introuvable : ', 'command not found: ') + cmd + TR(' — t
 this.setState({ lines: lines, input: '' });
 setTimeout(() => { if (this.termOut) this.termOut.scrollTop = this.termOut.scrollHeight; }, 0);
 }
+termPrint(t, color) {
+const st = this.state || {};
+const lines = (st.lines || this.initLines()).concat([{ text: t, color: color || '#CFCCC4' }]);
+this.setState({ lines: lines });
+setTimeout(() => { if (this.termOut) this.termOut.scrollTop = this.termOut.scrollHeight; }, 0);
+}
 initLines() {
-return [{ text: TR('roland_mombo shell 1.0 — connecté depuis Dakar', 'roland_mombo shell 1.0 — connected from Dakar'), color: '#85827B' }, { text: TR('tapez help pour la liste des commandes, ou cliquez ci-dessous.', 'type help to list the commands, or click below.'), color: '#CFCCC4' }];
+return [{ text: TR('roland_mombo shell 1.0 — connecté depuis Dakar', 'roland_mombo shell 1.0 — connected from Dakar'), color: '#85827B' }, { text: TR('tapez help pour la liste des commandes, ou essayez battle.', 'type help to list the commands, or try battle.'), color: '#CFCCC4' }];
 }
 startCrane() {
 const st = this.stage;
