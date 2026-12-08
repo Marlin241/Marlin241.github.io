@@ -32,12 +32,12 @@ if (!cv || this.pOn) return;
 this.pOn = true;
 const box = this.fitCanvas(cv, 'ro4');
 const ctx = box.ctx;
-let P = [];
-let lastW = 0, lastH = 0;
-const build = () => {
-const W = box.W, H = box.H;
-if (W < 10 || H < 10) return;
-lastW = W; lastH = H;
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Les mêmes cubes dessinent tour à tour le nom puis le portrait.
+const NAME_MS = 5000, FACE_MS = 6500;
+let P = [], lastW = 0, lastH = 0, face = false, since = 0, prev = 0, hasFace = false;
+const img = new Image();
+const nameDots = (W, H) => {
 const off = document.createElement('canvas');
 off.width = Math.ceil(W); off.height = Math.ceil(H);
 const o = off.getContext('2d');
@@ -52,33 +52,106 @@ o.fillText('MOMBO', W / 2, cy + fs * 0.52);
 const d = o.getImageData(0, 0, off.width, off.height).data;
 const step = Math.max(4, Math.round(fs / 24));
 const T = [];
-for (let y = 0; y < off.height; y += step) for (let x = 0; x < off.width; x += step) if (d[(y * off.width + x) * 4 + 3] > 140) T.push([x, y]);
-const old = P;
-P = T.map((t, i) => { const p = old[i]; const r = Math.random(); return { x: p ? p.x : Math.random() * W, y: p ? p.y : Math.random() * H, vx: 0, vy: 0, tx: t[0], ty: t[1], c: r < 0.07 ? 1 : r < 0.12 ? 2 : 0, s: step * 0.5 }; });
+for (let y = 0; y < off.height; y += step) for (let x = 0; x < off.width; x += step) if (d[(y * off.width + x) * 4 + 3] > 140) T.push({ x: x, y: y, s: step * 0.5 });
+return T;
 };
-const go = () => build();
-if (document.fonts && document.fonts.load) document.fonts.load('700 80px Unbounded').then(go, go); else go();
-const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const loop = () => {
-if (!this.vis(cv)) { this.raf7 = requestAnimationFrame(loop); return; }
-if (Math.abs(box.W - lastW) > 2 || Math.abs(box.H - lastH) > 2) build();
+const faceDots = (W, H) => {
+if (!img.naturalWidth) return [];
+// place libre entre les libellés du haut et le texte de présentation
+const hero = cv.parentElement, hr = hero.getBoundingClientRect();
+const head = hero.children[1].getBoundingClientRect(), foot = hero.children[2].getBoundingClientRect();
+const narrow = W < 900;
+const top = head.bottom - hr.top + 12;
+const bottom = narrow ? foot.top - hr.top - 12 : H * 0.8;
+const ratio = img.naturalWidth / img.naturalHeight;
+const h = Math.max(120, Math.min(bottom - top, W * 0.92 / ratio));
+const pitch = Math.max(2.8, h / 120);
+const rows = Math.round(h / pitch), cols = Math.round(rows * ratio);
+const off = document.createElement('canvas');
+off.width = cols; off.height = rows;
+const o = off.getContext('2d');
+o.imageSmoothingQuality = 'high';
+o.drawImage(img, 0, 0, cols, rows);
+const d = o.getImageData(0, 0, cols, rows).data;
+const x0 = (W - cols * pitch) / 2, y0 = top + (bottom - top - rows * pitch) / 2;
+const T = [];
+for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+const k = (y * cols + x) * 4;
+if (d[k + 3] < 140) continue;
+const fade = Math.max(0, (y / rows - 0.84) / 0.16);
+if (Math.random() < fade) continue; // le buste se dissout en bas
+T.push({ x: x0 + x * pitch, y: y0 + y * pitch, s: pitch * 0.78, col: 'rgb(' + [d[k], d[k + 1], d[k + 2]].map((n) => Math.min(255, Math.round(n / 10) * 10)).join(',') + ')' });
+}
+return T;
+};
+const build = () => {
+const W = box.W, H = box.H;
+if (W < 10 || H < 10) return;
+lastW = W; lastH = H;
+const byX = (a, b) => a.x - b.x || a.y - b.y;
+const N = nameDots(W, H).sort(byX), F = faceDots(W, H).sort(byX);
+hasFace = F.length > 0;
+if (!N.length) return;
+const n = Math.max(N.length, F.length);
+const old = P;
+P = [];
+for (let i = 0; i < n; i++) {
+const p = old[i];
+const r = Math.random();
+const c = r < 0.07 ? 1 : r < 0.12 ? 2 : 0;
+const a = N[Math.floor(i * N.length / n)];
+const f = hasFace ? F[Math.floor(i * F.length / n)] : a;
+P.push({ x: p ? p.x : Math.random() * W, y: p ? p.y : Math.random() * H, vx: 0, vy: 0, c: c, a: a, f: f, col: f.col, on: face && hasFace, wait: 0 });
+}
+// les cubes de même teinte se suivent : beaucoup moins de changements de couleur au dessin
+if (hasFace) P.sort((p, q) => (p.col < q.col ? -1 : p.col > q.col ? 1 : 0));
+if (reduce) draw();
+};
+const show = (next) => {
+face = next && hasFace;
+since = 0;
+for (let i = 0; i < P.length; i++) P[i].wait = reduce ? 0 : Math.random() * 450;
+if (reduce) draw();
+};
+const draw = (dt) => {
 const W = box.W, H = box.H;
 const acc = this.props.accent ?? '#FF5A1F';
-const mx = this.pmx, my = this.pmy, R = Math.min(W, H) * 0.14;
+const mx = this.pmx, my = this.pmy, R = Math.min(W, H) * (face ? 0.09 : 0.14);
 ctx.clearRect(0, 0, W, H);
+let style = '';
 for (let i = 0; i < P.length; i++) {
 const p = P[i];
-if (reduce) { p.x = p.tx; p.y = p.ty; }
+if (p.on !== face) { p.wait -= dt || 0; if (reduce || p.wait <= 0) p.on = face; }
+const t = p.on ? p.f : p.a;
+if (reduce) { p.x = t.x; p.y = t.y; }
 else {
-p.vx += (p.tx - p.x) * 0.018; p.vy += (p.ty - p.y) * 0.018;
+p.vx += (t.x - p.x) * 0.018; p.vy += (t.y - p.y) * 0.018;
 if (mx != null) { const dx = p.x - mx, dy = p.y - my, dd = dx * dx + dy * dy; if (dd < R * R) { const f = (1 - Math.sqrt(dd) / R) * 6; const a = Math.atan2(dy, dx); p.vx += Math.cos(a) * f; p.vy += Math.sin(a) * f; } }
 p.vx *= 0.86; p.vy *= 0.86; p.x += p.vx; p.y += p.vy;
 }
 const sp = Math.min(1, Math.abs(p.vx) + Math.abs(p.vy));
-ctx.fillStyle = p.c === 1 ? acc : p.c === 2 ? '#4D7CFF' : (sp > 0.6 ? acc : '#F2F0EA');
-ctx.fillRect(p.x - p.s / 2, p.y - p.s / 2, p.s, p.s);
+const col = p.on ? (sp > 0.9 ? acc : p.col) : p.c === 1 ? acc : p.c === 2 ? '#4D7CFF' : (sp > 0.6 ? acc : '#F2F0EA');
+if (col !== style) ctx.fillStyle = style = col;
+ctx.fillRect(p.x - t.s / 2, p.y - t.s / 2, t.s, t.s);
 }
-if (!reduce) this.raf7 = requestAnimationFrame(loop);
+};
+const hero = cv.parentElement;
+hero.style.cursor = 'pointer';
+hero.addEventListener('click', (e) => { if (!e.target.closest('a, button')) show(!face); });
+img.onload = () => build();
+img.src = (EN ? '../' : '') + 'assets/portrait.png';
+const go = () => build();
+if (document.fonts && document.fonts.load) document.fonts.load('700 80px Unbounded').then(go, go); else go();
+const loop = (now) => {
+this.raf7 = requestAnimationFrame(loop);
+const dt = prev ? Math.min(64, now - prev) : 16;
+prev = now;
+if (!this.vis(cv)) return;
+if (Math.abs(box.W - lastW) > 2 || Math.abs(box.H - lastH) > 2) build();
+if (reduce) return; // pas d'alternance automatique : le clic suffit
+since += dt;
+if (hasFace && since > (face ? FACE_MS : NAME_MS)) show(!face);
+draw(dt);
 };
 this.raf7 = requestAnimationFrame(loop);
 }
