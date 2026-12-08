@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/projets/mediclapro.html", "destination": "/projets/medicalpro.html", "permanent": true },
+    { "source": "/en/projets/mediclapro.html", "destination": "/en/projets/medicalpro.html", "permanent": true }
+  ]
+}
