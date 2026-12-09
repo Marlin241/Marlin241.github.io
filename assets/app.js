@@ -329,7 +329,7 @@ if (reduce) requestAnimationFrame(draw);
 // Le visiteur peut faire tourner le globe ; sinon la caméra suit l'avion.
 const mod = (a) => (((a + 180) % 360) + 360) % 360 - 180;
 const geo = { R: 1, cx: 0, cy: 0, lon: 7, lat: 8 };
-let view = null, drag = null, mouse = null, pinch = null, zoom = 1, tipUntil = 0;
+let view = null, drag = null, mouse = null, pinch = null, zoom = 1, tipUntil = 0, cam = null;
 // La carte est dessinée à part et réutilisée tant que le globe n'a pas tourné.
 const layer = document.createElement('canvas'), lctx = layer.getContext('2d');
 let layerKey = '';
@@ -434,7 +434,7 @@ const t = reduce ? 3 : clock;
 const cyc = t % (WAIT + FLIGHT + STAY);
 const raw = reduce ? 0.55 : Math.max(0, Math.min(1, (cyc - WAIT) / FLIGHT));
 const u = raw * raw * (3 - 2 * raw);                    // accélère puis freine
-const at = slerp(u), close = 1 - 1 / zoom;               // la caméra suit l'avion, de plus près si on zoome
+const at = slerp(u), close = smooth(1, 1.7, zoom);       // vue large : cadrage d'ensemble ; dès qu'on zoome, la caméra suit l'avion
 const wideLon = 7 - 22 * smooth(0, 1, u);
 const autoLon = wideLon + mod(Math.atan2(at[1], at[0]) / rad - wideLon) * close, autoLat = 8 + (Math.asin(at[2]) / rad - 8) * close;
 if (view && !drag && !pinch && !onGlobe(mouse) && !reduce) {
@@ -448,8 +448,12 @@ if (Math.abs(gap) < 0.5 && Math.abs(autoLat - view.lat) < 0.5) view = null;
 } else if (view) view.idle = 0;
 if (!seen && (rect.left > window.innerWidth || rect.bottom < 0 || rect.top > window.innerHeight)) { view = null; mouse = null; zoom = 1; }
 const step = (a) => Math.round(a * 5) / 5;
-const lon0 = step(view ? view.lon : autoLon), lat0 = step(view ? view.lat : autoLat);
-geo.R = R; geo.cx = cx; geo.cy = cy; geo.lon = view ? view.lon : lon0; geo.lat = view ? view.lat : lat0;
+// la caméra glisse vers sa cible (elle ne saute pas quand un nouveau vol recommence)
+if (!cam) cam = { lon: autoLon, lat: autoLat };
+if (view) { cam.lon = view.lon; cam.lat = view.lat; }
+else { const e = 1 - Math.exp(-Math.min(dt, 0.1) * 6); cam.lon = mod(cam.lon + mod(autoLon - cam.lon) * e); cam.lat += (autoLat - cam.lat) * e; if (reduce) { cam.lon = autoLon; cam.lat = autoLat; } }
+const lon0 = step(cam.lon), lat0 = step(cam.lat);
+geo.R = R; geo.cx = cx; geo.cy = cy; geo.lon = cam.lon; geo.lat = cam.lat;
 const sl = Math.sin(lat0 * rad), cl = Math.cos(lat0 * rad);
 const so = Math.sin(lon0 * rad), co = Math.cos(lon0 * rad);
 const proj3 = (v, h) => { const east = v[1] * co - v[0] * so, front = v[0] * co + v[1] * so; const y = cl * v[2] - sl * front, z = sl * v[2] + cl * front; const k = R * (1 + (h || 0)); return { x: cx + east * k, y: cy - y * k, z: z }; };
