@@ -288,44 +288,208 @@ const box = this.fitCanvas(cv, 'ro3');
 const ctx = box.ctx;
 const rad = Math.PI / 180;
 const LBV = [0.39, 9.45], DKR = [14.69, -17.44];
-let seed = 11;
-const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-const dots = [];
-for (let i = 0; i < 420; i++) dots.push([Math.asin(2 * rnd() - 1) / rad, rnd() * 360 - 180]);
 const vec = (p) => [Math.cos(p[0] * rad) * Math.cos(p[1] * rad), Math.cos(p[0] * rad) * Math.sin(p[1] * rad), Math.sin(p[0] * rad)];
 const A = vec(LBV), B = vec(DKR);
 const om = Math.acos(A[0] * B[0] + A[1] * B[1] + A[2] * B[2]);
 const slerp = (u) => { const s1 = Math.sin((1 - u) * om) / Math.sin(om), s2 = Math.sin(u * om) / Math.sin(om); return [A[0] * s1 + B[0] * s2, A[1] * s1 + B[1] * s2, A[2] * s1 + B[2] * s2]; };
 const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const t0 = performance.now();
+// Un vol Libreville → Dakar : roulage, décollage, croisière, atterrissage.
+const WAIT = 0.9, FLIGHT = 6.4, STAY = 2.6;            // secondes
+const KM = Math.round(om * 6371 / 100) * 100;
+const smooth = (a, b, x) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+const altitude = (u) => 0.17 * smooth(0.07, 0.36, u) * (1 - smooth(0.64, 0.93, u));
+// Avion de ligne vu de dessus, nez vers la droite, long de 2 unités.
+const half = [[1, 0], [0.92, 0.07], [0.72, 0.11], [0.24, 0.12], [-0.3, 0.96], [-0.5, 0.96], [-0.18, 0.12], [-0.62, 0.1], [-0.86, 0.42], [-1, 0.42], [-0.88, 0.07], [-0.97, 0]];
+const shape = half.concat(half.slice(1, -1).reverse().map((q) => [q[0], -q[1]]));
+const plane = (x, y, angle, size, fill, details) => {
+ctx.save();
+ctx.translate(x, y); ctx.rotate(angle); ctx.scale(size, size);
+ctx.fillStyle = fill;
+ctx.beginPath(); shape.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.closePath(); ctx.fill();
+if (details) {
+ctx.fillRect(-0.02, 0.36, 0.3, 0.12); ctx.fillRect(-0.02, -0.48, 0.3, 0.12);   // réacteurs
+ctx.fillStyle = details; ctx.fillRect(-0.98, -0.045, 0.4, 0.09);               // dérive
+ctx.fillStyle = '#4D7CFF'; ctx.fillRect(0.74, -0.05, 0.12, 0.1);               // cockpit
+}
+ctx.restore();
+};
+// Carte du monde (contours et noms Natural Earth, domaine public), chargée une fois.
+let monde = null;
+fetch((EN ? '../' : '') + 'assets/monde.json?v=202612090400').then((r) => r.json()).then((list) => {
+monde = list.map((c) => ({
+name: EN ? c[1] : c[0], key: c[2],
+rings: c[3].map((f) => {
+const lonlat = [], vecs = [], box = [180, 90, -180, -90];
+for (let i = 0; i < f.length; i += 2) { const x = f[i], y = f[i + 1]; lonlat.push([x, y]); vecs.push(vec([y, x])); box[0] = Math.min(box[0], x); box[1] = Math.min(box[1], y); box[2] = Math.max(box[2], x); box[3] = Math.max(box[3], y); }
+return { lonlat: lonlat, vecs: vecs, box: box };
+}),
+}));
+if (reduce) requestAnimationFrame(draw);
+}).catch(() => {});
+// Le visiteur peut faire tourner le globe ; sinon la caméra suit l'avion.
+const mod = (a) => (((a + 180) % 360) + 360) % 360 - 180;
+const geo = { R: 1, cx: 0, cy: 0, lon: 7, lat: 8 };
+let view = null, drag = null, mouse = null;
+// La carte est dessinée à part et réutilisée tant que le globe n'a pas tourné.
+const layer = document.createElement('canvas'), lctx = layer.getContext('2d');
+let layerKey = '';
+const local = (e) => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * box.W / r.width, y: (e.clientY - r.top) * box.H / r.height }; };
+const onGlobe = (q) => q && Math.hypot(q.x - geo.cx, q.y - geo.cy) <= geo.R;
+const redraw = () => { if (reduce) requestAnimationFrame(draw); };
+const countryAt = (q) => {
+if (!monde || !onGlobe(q)) return null;
+const x = (q.x - geo.cx) / geo.R, y = (geo.cy - q.y) / geo.R, z = Math.sqrt(Math.max(0, 1 - x * x - y * y));
+const sl = Math.sin(geo.lat * rad), cl = Math.cos(geo.lat * rad);
+const lat = Math.asin(Math.max(-1, Math.min(1, cl * y + sl * z))) / rad;
+const lon = mod(geo.lon + Math.atan2(x, cl * z - sl * y) / rad);
+return monde.find((c) => c.rings.some((g) => {
+if (lon < g.box[0] || lat < g.box[1] || lon > g.box[2] || lat > g.box[3]) return false;
+let inside = false;
+for (let i = 0, j = g.lonlat.length - 1; i < g.lonlat.length; j = i++) { const a = g.lonlat[i], b = g.lonlat[j]; if ((a[1] > lat) !== (b[1] > lat) && lon < (b[0] - a[0]) * (lat - a[1]) / (b[1] - a[1]) + a[0]) inside = !inside; }
+return inside;
+})) || null;
+};
+// Au doigt, un geste vertical continue de faire défiler la page.
+cv.style.touchAction = 'pan-y';
+cv.style.userSelect = 'none';
+cv.addEventListener('pointerdown', (e) => {
+const q = local(e);
+if (!onGlobe(q) || (e.pointerType === 'mouse' && e.button !== 0)) { mouse = null; redraw(); return; }
+e.preventDefault();
+drag = { x: q.x, y: q.y, moved: 0 };
+try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+});
+cv.addEventListener('pointermove', (e) => {
+const q = local(e);
+if (drag) {
+const dx = q.x - drag.x, dy = q.y - drag.y, k = 1 / (geo.R * rad);
+drag.moved += Math.abs(dx) + Math.abs(dy); drag.x = q.x; drag.y = q.y;
+if (drag.moved > 4) { view = { lon: mod(geo.lon - dx * k), lat: Math.max(-89, Math.min(89, geo.lat + dy * k)), idle: 0 }; geo.lon = view.lon; geo.lat = view.lat; mouse = null; cv.style.cursor = 'grabbing'; }
+} else if (e.pointerType === 'mouse') { mouse = q; cv.style.cursor = onGlobe(q) ? 'grab' : ''; }
+redraw();
+});
+cv.addEventListener('pointerup', (e) => {
+if (drag && drag.moved <= 4) mouse = local(e);        // un appui affiche le nom du pays
+drag = null; cv.style.cursor = onGlobe(local(e)) ? 'grab' : '';
+redraw();
+});
+cv.addEventListener('pointercancel', () => { drag = null; });
+cv.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !drag) { mouse = null; redraw(); } });
+let clock = 0, prev = 0;
 const draw = (now) => {
+const rect = cv.getBoundingClientRect();
+const seen = Math.min(rect.right, window.innerWidth) - Math.max(rect.left, 0) > rect.width * 0.45 && Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0) > rect.height * 0.45;
+const dt = prev ? Math.min(0.064, (now - prev) / 1000) : 0;
+prev = now;
 if (!this.vis(cv)) { this.raf5 = requestAnimationFrame(draw); return; }
+// Le vol n'avance que lorsque le globe est à l'écran, pour que le décollage soit vu.
+if (seen) clock += dt; else if (rect.left > window.innerWidth || rect.top > window.innerHeight) clock = 0;
 const acc = this.props.accent ?? '#FF5A1F';
-const W = box.W, H = box.H, R = Math.min(W, H) * 0.38, cx = W / 2, cy = H / 2 - 6;
-const t = reduce ? 3 : (now - t0) / 1000;
-const lon0 = -4 + Math.sin(t * 0.25) * 28, lat0 = 8;
+const W = box.W, H = box.H, R = Math.min(W, H) * 0.45, cx = W / 2, cy = H / 2 - 4;
+const t = reduce ? 3 : clock;
+const cyc = t % (WAIT + FLIGHT + STAY);
+const raw = reduce ? 0.55 : Math.max(0, Math.min(1, (cyc - WAIT) / FLIGHT));
+const u = raw * raw * (3 - 2 * raw);                    // accélère puis freine
+const autoLon = 7 - 22 * smooth(0, 1, u), autoLat = 8;  // la caméra suit l'avion
+if (view && !drag && !onGlobe(mouse) && !reduce) {
+view.idle += dt;
+// après quelques secondes sans y toucher, retour en douceur sur le vol
+if (view.idle > 5) {
+const k = Math.min(1, dt * 2.5), gap = mod(autoLon - view.lon);
+view.lon = mod(view.lon + gap * k); view.lat += (autoLat - view.lat) * k;
+if (Math.abs(gap) < 0.5 && Math.abs(autoLat - view.lat) < 0.5) view = null;
+}
+} else if (view) view.idle = 0;
+if (!seen && rect.left > window.innerWidth) { view = null; mouse = null; }
+const step = (a) => Math.round(a * 5) / 5;
+const lon0 = step(view ? view.lon : autoLon), lat0 = step(view ? view.lat : autoLat);
+geo.R = R; geo.cx = cx; geo.cy = cy; geo.lon = view ? view.lon : lon0; geo.lat = view ? view.lat : lat0;
 const sl = Math.sin(lat0 * rad), cl = Math.cos(lat0 * rad);
-const proj3 = (v, h) => { const lon = Math.atan2(v[1], v[0]) - lon0 * rad, lat = Math.asin(v[2]); const x = Math.cos(lat) * Math.sin(lon), y = cl * Math.sin(lat) - sl * Math.cos(lat) * Math.cos(lon), z = sl * Math.sin(lat) + cl * Math.cos(lat) * Math.cos(lon); const k = R * (1 + (h || 0)); return { x: cx + x * k, y: cy - y * k, z: z }; };
+const so = Math.sin(lon0 * rad), co = Math.cos(lon0 * rad);
+const proj3 = (v, h) => { const east = v[1] * co - v[0] * so, front = v[0] * co + v[1] * so; const y = cl * v[2] - sl * front, z = sl * v[2] + cl * front; const k = R * (1 + (h || 0)); return { x: cx + east * k, y: cy - y * k, z: z }; };
 const proj = (lat, lon) => proj3(vec([lat, lon]), 0);
+const line = (pts, g) => { let on = false; g.beginPath(); pts.forEach((q) => { if (q.z > 0) { if (on) g.lineTo(q.x, q.y); else g.moveTo(q.x, q.y); on = true; } else on = false; }); g.stroke(); };
+// Un point de la face cachée est ramené sur le bord du globe.
+const land = (g, c, fill, stroke, width) => {
+g.fillStyle = fill; g.strokeStyle = stroke; g.lineWidth = width;
+c.rings.forEach((ring) => {
+const pts = ring.vecs.map((v) => proj3(v, 0));
+if (!pts.some((q) => q.z > 0)) return;
+g.beginPath();
+pts.forEach((q, i) => { let x = q.x, y = q.y; if (q.z <= 0) { const d = Math.hypot(x - cx, y - cy) || 1; x = cx + (x - cx) * R / d; y = cy + (y - cy) * R / d; } if (i) g.lineTo(x, y); else g.moveTo(x, y); });
+g.closePath(); g.fill(); g.stroke();
+});
+};
+const paintBase = (g) => {
+g.strokeStyle = '#2A2A2E'; g.lineWidth = 1; g.globalAlpha = 1;
+g.beginPath(); g.arc(cx, cy, R, 0, 6.2832); g.stroke();
+g.lineWidth = 0.6;
+g.strokeStyle = '#1E1E22';
+for (let la = -75; la <= 75; la += 15) { const pts = []; for (let lo = -180; lo <= 180; lo += 5) pts.push(proj(la, lo)); line(pts, g); }
+for (let lo = -180; lo < 180; lo += 15) { const pts = []; for (let la = -90; la <= 90; la += 5) pts.push(proj(la, lo)); line(pts, g); }
+if (monde) {
+monde.forEach((c) => {
+if (c.key === 'gabon') land(g, c, 'rgba(77,124,255,.55)', '#4D7CFF', 1.2);
+else if (c.key === 'senegal') land(g, c, 'rgba(255,90,31,.55)', acc, 1.2);
+else land(g, c, '#17171B', '#45454E', 0.7);
+});
+}
+};
+const key = [lon0, lat0, cv.width, cv.height, acc, !!monde].join();
+if (key !== layerKey) {
+layerKey = key;
+layer.width = cv.width; layer.height = cv.height;
+lctx.setTransform(ctx.getTransform());
+paintBase(lctx);
+}
 ctx.clearRect(0, 0, W, H);
-ctx.strokeStyle = '#2A2A2E'; ctx.lineWidth = 1; ctx.globalAlpha = 1;
-ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.stroke();
-ctx.lineWidth = 0.6;
-const line = (pts) => { let on = false; ctx.beginPath(); pts.forEach((q) => { if (q.z > 0) { if (on) ctx.lineTo(q.x, q.y); else ctx.moveTo(q.x, q.y); on = true; } else on = false; }); ctx.stroke(); };
-ctx.strokeStyle = '#1E1E22';
-for (let la = -75; la <= 75; la += 15) { const pts = []; for (let lo = -180; lo <= 180; lo += 5) pts.push(proj(la, lo)); line(pts); }
-for (let lo = -180; lo < 180; lo += 15) { const pts = []; for (let la = -90; la <= 90; la += 5) pts.push(proj(la, lo)); line(pts); }
-dots.forEach((d) => { const q = proj(d[0], d[1]); if (q.z <= 0) return; ctx.globalAlpha = 0.25 + q.z * 0.5; ctx.fillStyle = acc; ctx.fillRect(q.x - 0.7, q.y - 0.7, 1.4, 1.4); });
-const cyc = (t % 6) / 6;
-const prog = reduce ? 1 : Math.min(1, cyc / 0.45);
-ctx.globalAlpha = 1; ctx.strokeStyle = '#4D7CFF'; ctx.lineWidth = 1.6;
-ctx.beginPath();
-const N = 60;
-for (let i = 0; i <= N * prog; i++) { const u = i / N; const q = proj3(slerp(u), Math.sin(Math.PI * u) * 0.22); if (i === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y); }
-ctx.stroke();
-if (prog >= 1 && !reduce) { const u = ((cyc - 0.45) / 0.55 * 2) % 1; const q = proj3(slerp(u), Math.sin(Math.PI * u) * 0.22); ctx.fillStyle = '#4D7CFF'; ctx.beginPath(); ctx.arc(q.x, q.y, 3, 0, 6.2832); ctx.fill(); }
+ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(layer, 0, 0); ctx.restore();
+const hover = drag && drag.moved > 4 ? null : countryAt(mouse);
+if (hover) land(ctx, hover, 'rgba(242,240,234,.22)', '#F2F0EA', 1.4);
+// route prévue en pointillés
+ctx.globalAlpha = 0.45; ctx.strokeStyle = '#85827B'; ctx.lineWidth = 1; ctx.setLineDash([3, 6]);
+line(Array.from({ length: 41 }, (_, i) => proj3(slerp(i / 40), 0)), ctx);
+ctx.setLineDash([]);
+// les deux pistes
+const shown = (q) => q.z > 0 || Math.hypot(q.x - cx, q.y - cy) > R;
+[[0, 0.07], [0.93, 1]].forEach((seg) => { const p0 = proj3(slerp(seg[0]), 0), p1 = proj3(slerp(seg[1]), 0); if (p0.z <= 0 || p1.z <= 0) return; ctx.globalAlpha = 0.9; ctx.strokeStyle = '#3A3A40'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke(); ctx.strokeStyle = '#F2F0EA'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke(); ctx.setLineDash([]); });
+// traînée
+const N = 90;
+ctx.strokeStyle = '#4D7CFF'; ctx.lineWidth = 2;
+let last = null;
+for (let i = 0; i <= N; i++) {
+const k = (i / N) * u, q = proj3(slerp(k), altitude(k));
+if (last && shown(q) && shown(last)) { ctx.globalAlpha = 0.15 + 0.85 * (i / N); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+last = q;
+}
+ctx.globalAlpha = 1;
 ctx.font = '12px "Geist Mono", ui-monospace, monospace';
-[[LBV, 'Libreville', '#4D7CFF'], [DKR, 'Dakar', acc]].forEach((m) => { const q = proj(m[0][0], m[0][1]); if (q.z <= 0) return; ctx.fillStyle = m[2]; ctx.beginPath(); ctx.arc(q.x, q.y, 4, 0, 6.2832); ctx.fill(); ctx.globalAlpha = 0.35 + 0.35 * Math.sin(t * 4); ctx.strokeStyle = m[2]; ctx.beginPath(); ctx.arc(q.x, q.y, 9, 0, 6.2832); ctx.stroke(); ctx.globalAlpha = 1; ctx.fillStyle = '#F2F0EA'; ctx.fillText(m[1], q.x + 13, q.y + 4); });
+[[LBV, 'Libreville', '#4D7CFF'], [DKR, 'Dakar', acc]].forEach((m, i) => {
+const q = proj(m[0][0], m[0][1]); if (q.z <= 0) return;
+const active = (i === 0 && raw === 0) || (i === 1 && raw === 1);
+ctx.fillStyle = m[2]; ctx.beginPath(); ctx.arc(q.x, q.y, 4, 0, 6.2832); ctx.fill();
+ctx.strokeStyle = m[2]; ctx.lineWidth = 1.2;
+const wave = (t * 0.9) % 1;
+ctx.globalAlpha = active ? 1 - wave : 0.35; ctx.beginPath(); ctx.arc(q.x, q.y, active ? 9 + wave * 22 : 10, 0, 6.2832); ctx.stroke();
+ctx.globalAlpha = 1; ctx.fillStyle = '#F2F0EA'; ctx.fillText(m[1], q.x + (i ? 6 : 14), q.y + (i ? -24 : 20));
+});
+// l'avion et son ombre
+const h = altitude(u), e = Math.max(0, Math.min(0.99, u));
+const here = proj3(slerp(e), h), next = proj3(slerp(e + 0.01), altitude(e + 0.01));
+const ground = proj3(slerp(e), 0), ahead = proj3(slerp(e + 0.01), 0);
+const size = R * (0.058 + 0.36 * h);
+if (ground.z > 0) plane(ground.x + h * R * 0.22, ground.y + h * R * 0.42, Math.atan2(ahead.y - ground.y, ahead.x - ground.x), size * 0.8, 'rgba(77,124,255,' + (0.45 * smooth(0, 0.04, h)).toFixed(3) + ')');
+ctx.globalAlpha = reduce || raw > 0 ? 1 : Math.min(1, cyc / 0.4);
+if (shown(here)) plane(here.x, here.y, Math.atan2(next.y - here.y, next.x - here.x), size, '#F2F0EA', acc);
+ctx.globalAlpha = 1;
+const status = raw === 0 ? TR('PRÊT AU DÉPART · LIBREVILLE', 'READY FOR DEPARTURE · LIBREVILLE') : raw === 1 ? TR('BIEN ARRIVÉ À DAKAR', 'LANDED IN DAKAR') : u < 0.3 ? TR('DÉCOLLAGE', 'TAKE-OFF') : u > 0.7 ? TR('ATTERRISSAGE', 'LANDING') : TR('EN VOL · ', 'IN FLIGHT · ') + KM.toLocaleString(EN ? 'en-US' : 'fr-FR') + ' km';
+if (hover) {
+const w = ctx.measureText(hover.name).width + 20;
+const x = Math.max(4, Math.min(W - w - 4, mouse.x - w / 2)), y = mouse.y > 48 ? mouse.y - 38 : mouse.y + 20;
+ctx.fillStyle = '#F2F0EA'; ctx.fillRect(x, y, w, 24);
+ctx.fillStyle = '#050505'; ctx.fillText(hover.name, x + 10, y + 16);
+}
+ctx.textAlign = 'center'; ctx.fillStyle = raw === 1 ? acc : '#85827B'; ctx.fillText(status, cx, Math.min(H - 12, cy + R + 17)); ctx.textAlign = 'left';
 if (!reduce) this.raf5 = requestAnimationFrame(draw);
 };
 this.raf5 = requestAnimationFrame(draw);
