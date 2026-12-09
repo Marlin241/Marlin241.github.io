@@ -485,7 +485,7 @@ else land(g, c, '#17171B', '#45454E', 0.7);
 });
 }
 };
-const key = [lon0, lat0, cv.width, cv.height, acc, !!monde].join();
+const key = [lon0, lat0, R.toFixed(2), cx, cy, cv.width, cv.height, acc, !!monde].join();
 if (key !== layerKey) {
 layerKey = key;
 layer.width = cv.width; layer.height = cv.height;
