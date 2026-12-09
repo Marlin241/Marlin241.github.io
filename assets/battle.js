@@ -1,4 +1,4 @@
-/* Arène — mini battle royale (IA ou stack). Vainqueur tiré au hasard, chances égales. */
+/* Arène : mini battle royale (IA ou stack). Vainqueur tiré au hasard, chances égales. */
 (function () {
   'use strict';
   var EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
@@ -10,7 +10,7 @@
   function load3d(cb) { if (window.THREE && window.RMArena3D) return cb(true); if (!webgl()) return cb(false); var go = function () { if (window.RMArena3D) return cb(true); loadScript(BASE + 'battle3d.js', cb); }; if (window.THREE) go(); else loadScript(THREE_URL, function (ok) { if (ok) go(); else cb(false); }); }
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ---------- Sons (WebAudio, aucun fichier) — coupés par défaut ----------
+  // ---------- Sons (WebAudio, aucun fichier) · coupés par défaut ----------
   var store = { get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   var Sfx = (function () {
     var ac = null, master = null, crowd = null, on = store.get('rm_sound', false);
@@ -119,7 +119,7 @@
         return;
       }
       var e = res.ev[i++], line;
-      if (e.k === 'oops') line = R[e.a].n + ' — ' + e.move + ' ! −' + e.dmg + TR(' PV (auto-infligé)', ' HP (self-inflicted)');
+      if (e.k === 'oops') line = R[e.a].n + ' · ' + e.move + ' ! −' + e.dmg + TR(' PV (auto-infligé)', ' HP (self-inflicted)');
       else line = R[e.a].n + ' → ' + R[e.t].n + ' : « ' + e.move + ' »' + (e.crit ? TR(' CRITIQUE', ' CRITICAL') : '') + ' −' + e.dmg + TR(' PV', ' HP');
       print(line, e.crit ? '#4D7CFF' : '#CFCCC4');
       if (e.ko) print('  ✕ ' + R[e.k === 'oops' ? e.a : e.t].n + ' K.O.', '#FF5A1F');
@@ -191,7 +191,7 @@
     state.lastFocus = document.activeElement;
     root = el('div', { class: 'arena', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'ar-t' });
     root.innerHTML =
-      '<div class="ar-top"><div id="ar-t" class="ar-title">' + TR('Arène — battle royale <em>des IA</em>', 'Arena — <em>AI</em> battle royale') + '</div>' +
+      '<div class="ar-top"><div id="ar-t" class="ar-title">' + TR('Arène : battle royale <em>des IA</em>', 'Arena: <em>AI</em> battle royale') + '</div>' +
       '<div style="display:flex;flex-wrap:wrap;gap:8px">' +
       '<button type="button" class="ar-btn" data-mode="ai">' + TR('LES IA', 'THE AIs') + '</button>' +
       '<button type="button" class="ar-btn" data-mode="stack">' + TR('MA STACK', 'MY STACK') + '</button>' +
@@ -200,7 +200,7 @@
       '<button type="button" class="ar-btn" data-act="sound" aria-pressed="' + Sfx.enabled() + '">' + (Sfx.enabled() ? TR('SON : ON', 'SOUND: ON') : TR('SON : OFF', 'SOUND: OFF')) + '</button>' +
       '<button type="button" class="ar-btn" data-act="close" aria-label="' + TR('Fermer l\'arène', 'Close the arena') + '">✕</button></div></div>' +
       '<div class="ar-main"><div class="ar-grid"></div><div class="ar-side"><div class="ar-log" aria-live="polite"></div>' +
-      '<div class="ar-note">' + TR('Les combattants ont exactement les mêmes statistiques : le vainqueur est tiré au hasard et change à chaque bataille. Chevaliers 3D originaux modélisés en code, aucun logo officiel — c\'est pour rire.', 'Every fighter has exactly the same stats: the winner is random and changes every battle. Original 3D knights modelled in code, no official logos — it is all in good fun.') + '</div></div></div>';
+      '<div class="ar-note">' + TR('Les combattants ont exactement les mêmes statistiques : le vainqueur est tiré au hasard et change à chaque bataille. Chevaliers 3D originaux modélisés en code, aucun logo officiel, c\'est pour rire.', 'Every fighter has exactly the same stats: the winner is random and changes every battle. Original 3D knights modelled in code, no official logos; it is all in good fun.') + '</div></div></div>';
     document.body.appendChild(root);
     document.documentElement.style.overflow = 'hidden';
     root.addEventListener('click', function (e) {
@@ -305,7 +305,7 @@
       var e = res.ev[i++];
       if (e.k === 'oops') {
         hp[e.a] -= e.dmg; shake(e.a); setHp(e.a); floatDmg(e.a, '−' + e.dmg, '#9A978F');
-        write(R[e.a].n + ' — ' + e.move + ' ! <span style="color:#85827B">−' + e.dmg + TR(' PV (auto-infligé)', ' HP (self-inflicted)') + '</span>');
+        write(R[e.a].n + ' · ' + e.move + ' ! <span style="color:#85827B">−' + e.dmg + TR(' PV (auto-infligé)', ' HP (self-inflicted)') + '</span>');
         if (e.ko) { cards[e.a].classList.add('ko'); write('<span class="k">✕ ' + R[e.a].n + ' K.O.</span>'); }
         state.timer = setTimeout(next, 620 / state.speed);
         return;
@@ -323,7 +323,7 @@
 
   function paintChrome() {
     root.querySelectorAll('[data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === state.mode); });
-    root.querySelector('#ar-t').innerHTML = state.mode === 'ai' ? TR('Arène — battle royale <em>des IA</em>', 'Arena — <em>AI</em> battle royale') : TR('Arène — battle royale <em>de ma stack</em>', 'Arena — <em>my stack\'s</em> battle royale');
+    root.querySelector('#ar-t').innerHTML = state.mode === 'ai' ? TR('Arène : battle royale <em>des IA</em>', 'Arena: <em>AI</em> battle royale') : TR('Arène : battle royale <em>de ma stack</em>', 'Arena: <em>my stack\'s</em> battle royale');
   }
 
   function start3d(stage) {
@@ -375,7 +375,7 @@
       } else if (e.k === 'oops') {
         e.move = pick(MISHAPS[state.mode]);
         Sfx.oops();
-        write(R[e.a].n + ' — ' + e.move + ' ! <span style="color:#85827B">−' + e.dmg + TR(' PV (auto-infligé)', ' HP (self-inflicted)') + '</span>');
+        write(R[e.a].n + ' · ' + e.move + ' ! <span style="color:#85827B">−' + e.dmg + TR(' PV (auto-infligé)', ' HP (self-inflicted)') + '</span>');
       } else if (e.k === 'zone') {
         Sfx.zone();
         write('<span class="k">' + TR('La zone se resserre !', 'The zone is closing in!') + '</span>');

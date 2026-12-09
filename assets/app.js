@@ -1,4 +1,4 @@
-/* Portfolio — Guy Roland Mombo Ndinga. Code sans dépendance. */
+/* Portfolio : Guy Roland Mombo Ndinga. Code sans dépendance. */
 (function () {
 'use strict';
 const EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
@@ -349,16 +349,16 @@ this.setState({ lines: lines, input: '' });
 if (window.RMBattle) window.RMBattle.inTerminal(mode, (t, col) => this.termPrint(t, col), () => this.termPrint(TR('→ version animée : bouton ARÈNE dans le menu', '→ animated version: ARENA button in the menu'), '#85827B'));
 return;
 }
-else if (c === 'whoami') out(TR('Guy Roland Mombo Ndinga — étudiant en L3 Big Data au DIT (Dakar), développeur full-stack, co-fondateur de Yokkute Labs.', 'Guy Roland Mombo Ndinga — final-year Big Data student at DIT (Dakar), full-stack developer, co-founder of Yokkute Labs.'));
+else if (c === 'whoami') out(TR('Guy Roland Mombo Ndinga, étudiant en L3 Big Data au DIT (Dakar), développeur full-stack, co-fondateur de Yokkute Labs.', 'Guy Roland Mombo Ndinga, final-year Big Data student at DIT (Dakar), full-stack developer, co-founder of Yokkute Labs.'));
 else if (c === 'projets' || c === 'projects' || c === 'ls projets' || c === 'ls projects') {
 [['kairos', 'flutter · fastapi · next.js', TR('live · google play', 'live · google play'), 1], ['medicalpro', 'node.js · medusa', 'production', 1], ['biblioticket', 'ci/cd · kubernetes', TR('en ligne', 'live'), 1], ['u-sen', 'airflow · flask', TR('en dév.', 'in dev'), 0], [TR('ferme-intel.', 'smart-farm'), 'kafka · spark · airflow', TR('académique', 'academic'), 0], ['sira', 'flutter · wave', TR('en dév.', 'in dev'), 0], ['kursbot', 'rag · chromadb', 'lab', 0], ['infra', TR('vps debian durci', 'hardened debian vps'), TR('en service', 'running'), 1]].forEach((r) => out(pad(r[0], 14) + pad(r[1], 26) + '[' + r[2] + ']', r[3] ? '#F2F0EA' : '#CFCCC4'));
 }
 else if (c === 'stack') { out('lang   typescript javascript python dart sql bash'); out('data   pandas pyspark scikit-learn airflow kafka streamlit'); out(TR('ia     api llm · ollama · rag · chromadb · agents de code', 'ai     llm apis · ollama · rag · chromadb · coding agents')); out('back   node.js medusa fastapi flask postgresql redis pytest'); out('front  react next.js vite tailwind flutter riverpod'); out('ops    docker compose k3d github-actions jenkins caddy nginx'); out(TR('sécu   hardening ufw fail2ban ssh-clés certbot burp-suite', 'sec    hardening ufw fail2ban key-only-ssh certbot burp-suite')); }
 else if (c === 'contact') { out('email    guyroland879@gmail.com', '#F2F0EA'); out('github   github.com/Marlin241', '#F2F0EA'); out('linkedin linkedin.com/in/guy-roland-mombo-ndinga-39324238a', '#F2F0EA'); }
 else if (c === 'ls') out(TR('projets/   stack/   contact.txt   secrets.env', 'projects/   stack/   contact.txt   secrets.env'));
-else if (c.indexOf('cat secrets') === 0 || c.indexOf('sudo') === 0) out(TR('permission refusée. bien essayé — ce serveur est durci.', 'permission denied. nice try — this server is hardened.'), '#4D7CFF');
+else if (c.indexOf('cat secrets') === 0 || c.indexOf('sudo') === 0) out(TR('permission refusée. bien essayé : ce serveur est durci.', 'permission denied. nice try: this server is hardened.'), '#4D7CFF');
 else if (c === 'cat contact.txt') out('guyroland879@gmail.com · github.com/Marlin241', '#F2F0EA');
-else out(TR('commande introuvable : ', 'command not found: ') + cmd + TR(' — tapez help', ' — type help'), '#4D7CFF');
+else out(TR('commande introuvable : ', 'command not found: ') + cmd + TR(' (tapez help)', ' (type help)'), '#4D7CFF');
 this.setState({ lines: lines, input: '' });
 setTimeout(() => { if (this.termOut) this.termOut.scrollTop = this.termOut.scrollHeight; }, 0);
 }
@@ -369,7 +369,7 @@ this.setState({ lines: lines });
 setTimeout(() => { if (this.termOut) this.termOut.scrollTop = this.termOut.scrollHeight; }, 0);
 }
 initLines() {
-return [{ text: TR('roland_mombo shell 1.0 — connecté depuis Dakar', 'roland_mombo shell 1.0 — connected from Dakar'), color: '#85827B' }, { text: TR('tapez help pour la liste des commandes, ou essayez battle.', 'type help to list the commands, or try battle.'), color: '#CFCCC4' }];
+return [{ text: TR('roland_mombo shell 1.0 · connecté depuis Dakar', 'roland_mombo shell 1.0 · connected from Dakar'), color: '#85827B' }, { text: TR('tapez help pour la liste des commandes, ou essayez battle.', 'type help to list the commands, or try battle.'), color: '#CFCCC4' }];
 }
 startCrane() {
 const st = this.stage;

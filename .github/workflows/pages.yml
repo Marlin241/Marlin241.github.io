@@ -25,6 +25,7 @@ jobs:
       - name: Vérifier la syntaxe JavaScript
         run: |
           node --check assets/app.js
+          node --check assets/cv.js
           node --check projets/case.js
       - name: Vérifier que les pages et liens internes existent
         run: |

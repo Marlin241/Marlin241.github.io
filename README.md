@@ -1,4 +1,4 @@
-# Portfolio — Guy Roland Mombo Ndinga
+# Portfolio : Guy Roland Mombo Ndinga
 
 Site personnel : développeur full-stack et étudiant en Big Data à Dakar.
 

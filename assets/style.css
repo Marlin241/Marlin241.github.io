@@ -83,3 +83,19 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 #top p{font-size:16px!important}
 }
 @media (max-width:420px){.phone-wrap{zoom:.92}}
+
+/* Aperçu du CV */
+.cvbox{position:fixed;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;padding:0;border:0;background:rgba(5,5,5,.94);color:#F2F0EA}
+.cvbox::backdrop{background:transparent}
+.cvbox[open]{display:flex;flex-direction:column}
+.cvbar{display:flex;justify-content:center;gap:10px;padding:14px;flex:none}
+.cvbar a,.cvbar button{font-family:'Geist Mono',monospace;font-size:13px;line-height:1;padding:13px 18px;border-radius:999px;border:1px solid #2A2A2E;background:#050505;color:#F2F0EA;cursor:pointer;text-decoration:none}
+.cvbar a.cvdl{background:#FF5A1F;border-color:#FF5A1F;color:#050505}
+.cvscroll{flex:1;min-height:0;display:flex;overflow:auto;padding:0 12px 16px;overscroll-behavior:contain}
+.cvpage{position:relative;margin:auto;flex:none;aspect-ratio:210/297;width:min(100%,calc((100vh - 90px) * 210 / 297),820px);width:min(100%,calc((100dvh - 90px) * 210 / 297),820px);cursor:zoom-in}
+.cvpage canvas,.cvpage img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cvpage img{opacity:0}
+.cvpage.ready img{opacity:1}
+.cvpage.ready canvas{display:none}
+.cvpage.zoom{width:900px;cursor:zoom-out}
+@media (max-width:420px){header nav>div{gap:14px!important}}

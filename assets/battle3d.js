@@ -1,4 +1,4 @@
-/* Arène 3D — chevaliers low-poly modélisés en code (Three.js r128).
+/* Arène 3D : chevaliers low-poly modélisés en code (Three.js r128).
    Stats, vitesse et portée identiques pour tous : le vainqueur dépend uniquement du hasard. */
 (function () {
   'use strict';
