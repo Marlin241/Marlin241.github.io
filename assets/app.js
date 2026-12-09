@@ -297,7 +297,7 @@ const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: 
 const WAIT = 0.9, FLIGHT = 6.4, STAY = 2.6;            // secondes
 const KM = Math.round(om * 6371 / 100) * 100;
 const smooth = (a, b, x) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
-const altitude = (u) => 0.17 * smooth(0.07, 0.36, u) * (1 - smooth(0.64, 0.93, u));
+const lift = (u) => 0.17 * smooth(0.07, 0.36, u) * (1 - smooth(0.64, 0.93, u));
 // Avion de ligne vu de dessus, nez vers la droite, long de 2 unités.
 const half = [[1, 0], [0.92, 0.07], [0.72, 0.11], [0.24, 0.12], [-0.3, 0.96], [-0.5, 0.96], [-0.18, 0.12], [-0.62, 0.1], [-0.86, 0.42], [-1, 0.42], [-0.88, 0.07], [-0.97, 0]];
 const shape = half.concat(half.slice(1, -1).reverse().map((q) => [q[0], -q[1]]));
@@ -329,7 +329,7 @@ if (reduce) requestAnimationFrame(draw);
 // Le visiteur peut faire tourner le globe ; sinon la caméra suit l'avion.
 const mod = (a) => (((a + 180) % 360) + 360) % 360 - 180;
 const geo = { R: 1, cx: 0, cy: 0, lon: 7, lat: 8 };
-let view = null, drag = null, mouse = null;
+let view = null, drag = null, mouse = null, pinch = null, zoom = 1, tipUntil = 0;
 // La carte est dessinée à part et réutilisée tant que le globe n'a pas tourné.
 const layer = document.createElement('canvas'), lctx = layer.getContext('2d');
 let layerKey = '';
@@ -349,33 +349,76 @@ for (let i = 0, j = g.lonlat.length - 1; i < g.lonlat.length; j = i++) { const a
 return inside;
 })) || null;
 };
-// Au doigt, un geste vertical continue de faire défiler la page.
+// Le globe se manipule à la souris, au doigt (un doigt tourne, deux zooment) ou avec les boutons.
+const setZoom = (z) => { zoom = Math.max(1, Math.min(3.5, z)); if (view) view.idle = 0; redraw(); };
+const rotate = (q) => {
+const dx = q.x - drag.x, dy = q.y - drag.y, k = 1 / (geo.R * rad);
+drag.moved += Math.abs(dx) + Math.abs(dy); drag.x = q.x; drag.y = q.y;
+if (drag.moved <= 4) return;
+view = { lon: mod(geo.lon - dx * k), lat: Math.max(-89, Math.min(89, geo.lat + dy * k)), idle: 0 };
+geo.lon = view.lon; geo.lat = view.lat; mouse = null;
+redraw();
+};
 cv.style.touchAction = 'pan-y';
 cv.style.userSelect = 'none';
+cv.style.webkitUserSelect = 'none';
+cv.style.webkitTouchCallout = 'none';
+// Un geste commencé sur le globe le manipule ; à côté, la page défile normalement.
+const fingers = (e) => Array.from(e.touches).map(local);
+const spread = (f) => Math.hypot(f[0].x - f[1].x, f[0].y - f[1].y) || 1;
+cv.addEventListener('touchstart', (e) => {
+const f = fingers(e);
+mouse = null;
+if (!f.some(onGlobe)) return;
+e.preventDefault();
+if (f.length > 1) { pinch = { d: spread(f), z: zoom }; drag = null; } else drag = { x: f[0].x, y: f[0].y, moved: 0 };
+}, { passive: false });
+cv.addEventListener('touchmove', (e) => {
+if (!pinch && !drag) return;
+e.preventDefault();
+const f = fingers(e);
+if (pinch && f.length > 1) setZoom(pinch.z * spread(f) / pinch.d); else if (drag) rotate(f[0]);
+}, { passive: false });
+const touchStop = (e) => {
+const f = fingers(e);
+if (pinch) { if (f.length < 2) { pinch = null; drag = f.length ? { x: f[0].x, y: f[0].y, moved: 9 } : null; } return; }
+// un appui sans glisser affiche le nom du pays pendant quelques secondes
+if (drag && drag.moved <= 4 && e.type === 'touchend') { mouse = { x: drag.x, y: drag.y }; tipUntil = performance.now() + 4000; }
+drag = null;
+redraw();
+};
+cv.addEventListener('touchend', touchStop);
+cv.addEventListener('touchcancel', touchStop);
 cv.addEventListener('pointerdown', (e) => {
+if (e.pointerType === 'touch') return;
 const q = local(e);
-if (!onGlobe(q) || (e.pointerType === 'mouse' && e.button !== 0)) { mouse = null; redraw(); return; }
+if (!onGlobe(q) || e.button !== 0) return;
 e.preventDefault();
 drag = { x: q.x, y: q.y, moved: 0 };
 try { cv.setPointerCapture(e.pointerId); } catch (_) {}
 });
 cv.addEventListener('pointermove', (e) => {
+if (e.pointerType === 'touch') return;
 const q = local(e);
-if (drag) {
-const dx = q.x - drag.x, dy = q.y - drag.y, k = 1 / (geo.R * rad);
-drag.moved += Math.abs(dx) + Math.abs(dy); drag.x = q.x; drag.y = q.y;
-if (drag.moved > 4) { view = { lon: mod(geo.lon - dx * k), lat: Math.max(-89, Math.min(89, geo.lat + dy * k)), idle: 0 }; geo.lon = view.lon; geo.lat = view.lat; mouse = null; cv.style.cursor = 'grabbing'; }
-} else if (e.pointerType === 'mouse') { mouse = q; cv.style.cursor = onGlobe(q) ? 'grab' : ''; }
-redraw();
+if (drag) { rotate(q); cv.style.cursor = 'grabbing'; } else { mouse = q; tipUntil = 0; cv.style.cursor = onGlobe(q) ? 'grab' : ''; redraw(); }
 });
-cv.addEventListener('pointerup', (e) => {
-if (drag && drag.moved <= 4) mouse = local(e);        // un appui affiche le nom du pays
-drag = null; cv.style.cursor = onGlobe(local(e)) ? 'grab' : '';
-redraw();
+cv.addEventListener('pointerup', (e) => { if (e.pointerType === 'touch') return; drag = null; cv.style.cursor = onGlobe(local(e)) ? 'grab' : ''; redraw(); });
+cv.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch' && !drag) { mouse = null; redraw(); } });
+// pincement sur un pavé tactile (la molette seule continue de faire défiler la page)
+cv.addEventListener('wheel', (e) => { if (!e.ctrlKey) return; e.preventDefault(); setZoom(zoom * Math.exp(-e.deltaY * 0.01)); }, { passive: false });
+const controls = document.createElement('div');
+controls.className = 'globe-ctl';
+[['+', TR('Zoomer', 'Zoom in'), () => setZoom(zoom * 1.45)],
+ ['−', TR('Dézoomer', 'Zoom out'), () => setZoom(zoom / 1.45)],
+ ['⟲', TR('Revenir sur le vol', 'Back to the flight'), () => { view = null; mouse = null; setZoom(1); }]].forEach((b) => {
+const el = document.createElement('button');
+el.type = 'button'; el.textContent = b[0]; el.title = b[1]; el.setAttribute('aria-label', b[1]);
+el.addEventListener('click', b[2]);
+controls.appendChild(el);
 });
-cv.addEventListener('pointercancel', () => { drag = null; });
-cv.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !drag) { mouse = null; redraw(); } });
+cv.parentElement.appendChild(controls);
 let clock = 0, prev = 0;
+const altitude = (u) => lift(u) / zoom;
 const draw = (now) => {
 const rect = cv.getBoundingClientRect();
 const seen = Math.min(rect.right, window.innerWidth) - Math.max(rect.left, 0) > rect.width * 0.45 && Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0) > rect.height * 0.45;
@@ -385,22 +428,25 @@ if (!this.vis(cv)) { this.raf5 = requestAnimationFrame(draw); return; }
 // Le vol n'avance que lorsque le globe est à l'écran, pour que le décollage soit vu.
 if (seen) clock += dt; else if (rect.left > window.innerWidth || rect.top > window.innerHeight) clock = 0;
 const acc = this.props.accent ?? '#FF5A1F';
-const W = box.W, H = box.H, R = Math.min(W, H) * 0.45, cx = W / 2, cy = H / 2 - 4;
+if (tipUntil && now > tipUntil) { mouse = null; tipUntil = 0; }
+const W = box.W, H = box.H, R0 = Math.min(W, H) * 0.43, R = R0 * zoom, cx = W / 2, cy = H / 2 - 4;
 const t = reduce ? 3 : clock;
 const cyc = t % (WAIT + FLIGHT + STAY);
 const raw = reduce ? 0.55 : Math.max(0, Math.min(1, (cyc - WAIT) / FLIGHT));
 const u = raw * raw * (3 - 2 * raw);                    // accélère puis freine
-const autoLon = 7 - 22 * smooth(0, 1, u), autoLat = 8;  // la caméra suit l'avion
-if (view && !drag && !onGlobe(mouse) && !reduce) {
+const at = slerp(u), close = 1 - 1 / zoom;               // la caméra suit l'avion, de plus près si on zoome
+const wideLon = 7 - 22 * smooth(0, 1, u);
+const autoLon = wideLon + mod(Math.atan2(at[1], at[0]) / rad - wideLon) * close, autoLat = 8 + (Math.asin(at[2]) / rad - 8) * close;
+if (view && !drag && !pinch && !onGlobe(mouse) && !reduce) {
 view.idle += dt;
 // après quelques secondes sans y toucher, retour en douceur sur le vol
-if (view.idle > 5) {
+if (view.idle > 8) {
 const k = Math.min(1, dt * 2.5), gap = mod(autoLon - view.lon);
 view.lon = mod(view.lon + gap * k); view.lat += (autoLat - view.lat) * k;
 if (Math.abs(gap) < 0.5 && Math.abs(autoLat - view.lat) < 0.5) view = null;
 }
 } else if (view) view.idle = 0;
-if (!seen && rect.left > window.innerWidth) { view = null; mouse = null; }
+if (!seen && (rect.left > window.innerWidth || rect.bottom < 0 || rect.top > window.innerHeight)) { view = null; mouse = null; zoom = 1; }
 const step = (a) => Math.round(a * 5) / 5;
 const lon0 = step(view ? view.lon : autoLon), lat0 = step(view ? view.lat : autoLat);
 geo.R = R; geo.cx = cx; geo.cy = cy; geo.lon = view ? view.lon : lon0; geo.lat = view ? view.lat : lat0;
@@ -477,7 +523,7 @@ ctx.globalAlpha = 1; ctx.fillStyle = '#F2F0EA'; ctx.fillText(m[1], q.x + (i ? 6 
 const h = altitude(u), e = Math.max(0, Math.min(0.99, u));
 const here = proj3(slerp(e), h), next = proj3(slerp(e + 0.01), altitude(e + 0.01));
 const ground = proj3(slerp(e), 0), ahead = proj3(slerp(e + 0.01), 0);
-const size = R * (0.058 + 0.36 * h);
+const size = R0 * Math.sqrt(zoom) * (0.058 + 0.36 * h * zoom);
 if (ground.z > 0) plane(ground.x + h * R * 0.22, ground.y + h * R * 0.42, Math.atan2(ahead.y - ground.y, ahead.x - ground.x), size * 0.8, 'rgba(77,124,255,' + (0.45 * smooth(0, 0.04, h)).toFixed(3) + ')');
 ctx.globalAlpha = reduce || raw > 0 ? 1 : Math.min(1, cyc / 0.4);
 if (shown(here)) plane(here.x, here.y, Math.atan2(next.y - here.y, next.x - here.x), size, '#F2F0EA', acc);
@@ -489,7 +535,9 @@ const x = Math.max(4, Math.min(W - w - 4, mouse.x - w / 2)), y = mouse.y > 48 ? 
 ctx.fillStyle = '#F2F0EA'; ctx.fillRect(x, y, w, 24);
 ctx.fillStyle = '#050505'; ctx.fillText(hover.name, x + 10, y + 16);
 }
-ctx.textAlign = 'center'; ctx.fillStyle = raw === 1 ? acc : '#85827B'; ctx.fillText(status, cx, Math.min(H - 12, cy + R + 17)); ctx.textAlign = 'left';
+ctx.textAlign = 'center';
+if (zoom > 1) { const fade = ctx.createLinearGradient(0, H - 70, 0, H - 12); fade.addColorStop(0, 'rgba(5,5,5,0)'); fade.addColorStop(1, '#050505'); ctx.fillStyle = fade; ctx.fillRect(0, H - 70, W, 70); }
+ctx.fillStyle = raw === 1 ? acc : '#85827B'; ctx.fillText(status, cx, Math.min(H - 28, cy + R + 18)); ctx.textAlign = 'left';
 if (!reduce) this.raf5 = requestAnimationFrame(draw);
 };
 this.raf5 = requestAnimationFrame(draw);

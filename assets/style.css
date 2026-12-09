@@ -134,3 +134,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .pont h2{margin:0;font-family:Unbounded,sans-serif;font-weight:600;font-size:clamp(38px,5.4vw,84px);letter-spacing:-.05em;line-height:1}
 .pont h2 em{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-.02em;color:var(--acc)}
 .pont p{margin:24px auto 0;max-width:520px;font-size:18px;line-height:1.6;color:#9A978F}
+
+/* Boutons du globe */
+.globe-ctl{position:absolute;right:0;bottom:36px;display:flex;flex-direction:column;gap:8px;z-index:2}
+.globe-ctl button{width:44px;height:44px;border-radius:50%;border:1px solid #3A3A40;background:rgba(5,5,5,.85);color:#F2F0EA;font:18px/1 'Geist Mono',ui-monospace,monospace;cursor:pointer;touch-action:manipulation}
+.globe-ctl button:focus-visible,.globe-ctl button:active{border-color:var(--acc,#FF5A1F);color:var(--acc,#FF5A1F)}
+@media (hover:hover){.globe-ctl button:hover{border-color:var(--acc,#FF5A1F);color:var(--acc,#FF5A1F)}}
+@media (max-width:700px){.globe-ctl{left:50%;right:auto;bottom:52px;transform:translateX(-50%);flex-direction:row;gap:14px}}
