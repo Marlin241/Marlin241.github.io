@@ -8,7 +8,7 @@ const link = links[0];
 
 const EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
 const TR = (fr, en) => (EN ? en : fr);
-const SRC = (EN ? '../' : '') + 'assets/cv-apercu.webp?v=202612090930';
+const SRC = (EN ? '../assets/cv-apercu-en.webp' : 'assets/cv-apercu.webp') + '?v=202612091230';
 const COLS = 72;                 // largeur de la page en cubes
 const FLY = 1100, SHARP = 900;   // durées : assemblage puis mise au net (ms)
 
@@ -17,7 +17,7 @@ let dlg, page, canvas, img, raf = 0, seen = false;
 const make = () => {
   dlg = document.createElement('dialog');
   dlg.className = 'cvbox';
-  dlg.setAttribute('aria-label', TR('Curriculum vitæ de Guy Roland Mombo Ndinga', 'Résumé of Guy Roland Mombo Ndinga (in French)'));
+  dlg.setAttribute('aria-label', TR('Curriculum vitæ de Guy Roland Mombo Ndinga', 'Résumé of Guy Roland Mombo Ndinga'));
   dlg.innerHTML =
     '<div class="cvbar">' +
       '<a class="cvdl" download href="' + link.getAttribute('href') + '">' + TR('Télécharger le PDF ↓', 'Download PDF ↓') + '</a>' +

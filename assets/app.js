@@ -37,16 +37,22 @@ const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: 
 const NAME_MS = 5000, FACE_MS = 6500;
 let P = [], lastW = 0, lastH = 0, face = false, since = 0, prev = 0, hasFace = false;
 const img = new Image();
+// Place libre entre les libellés du haut et le texte de présentation.
+const libre = () => {
+const hero = cv.parentElement, hr = hero.getBoundingClientRect();
+return { top: hero.children[1].getBoundingClientRect().bottom - hr.top + 12, bottom: hero.children[2].offsetTop - 12 };
+};
 const nameDots = (W, H) => {
 const off = document.createElement('canvas');
 off.width = Math.ceil(W); off.height = Math.ceil(H);
 const o = off.getContext('2d');
-let fs = H * 0.27;
+const zone = libre();
+let fs = Math.min(H * 0.27, (zone.bottom - zone.top) / 1.85);
 o.font = '700 ' + fs + 'px Unbounded, Geist, sans-serif';
 const mw = Math.max(o.measureText('ROLAND').width, o.measureText('MOMBO').width);
 if (mw > W * 0.86) { fs = fs * W * 0.86 / mw; o.font = '700 ' + fs + 'px Unbounded, Geist, sans-serif'; }
 o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillStyle = '#fff';
-const cy = H * 0.47;
+const cy = Math.max(zone.top + fs * 0.92, Math.min(H * 0.47, zone.bottom - fs * 0.92));
 o.fillText('ROLAND', W / 2, cy - fs * 0.52);
 o.fillText('MOMBO', W / 2, cy + fs * 0.52);
 const d = o.getImageData(0, 0, off.width, off.height).data;
@@ -57,12 +63,7 @@ return T;
 };
 const faceDots = (W, H) => {
 if (!img.naturalWidth) return [];
-// place libre entre les libellés du haut et le texte de présentation
-const hero = cv.parentElement, hr = hero.getBoundingClientRect();
-const head = hero.children[1].getBoundingClientRect(), foot = hero.children[2].getBoundingClientRect();
-const narrow = W < 900;
-const top = head.bottom - hr.top + 12;
-const bottom = narrow ? foot.top - hr.top - 12 : H * 0.8;
+const zone = libre(), top = zone.top, bottom = zone.bottom;
 const ratio = img.naturalWidth / img.naturalHeight;
 const h = Math.max(120, Math.min(bottom - top, W * 0.92 / ratio));
 const pitch = Math.max(2.8, h / 120);
@@ -349,9 +350,9 @@ this.setState({ lines: lines, input: '' });
 if (window.RMBattle) window.RMBattle.inTerminal(mode, (t, col) => this.termPrint(t, col), () => this.termPrint(TR('→ version animée : bouton ARÈNE dans le menu', '→ animated version: ARENA button in the menu'), '#85827B'));
 return;
 }
-else if (c === 'whoami') out(TR('Guy Roland Mombo Ndinga, étudiant en L3 Big Data au DIT (Dakar), développeur full-stack, co-fondateur de Yokkute Labs.', 'Guy Roland Mombo Ndinga, final-year Big Data student at DIT (Dakar), full-stack developer, co-founder of Yokkute Labs.'));
+else if (c === 'whoami') out(TR('Guy Roland Mombo Ndinga, étudiant en L3 Big Data au DIT (Dakar), développeur full-stack, co-fondateur de Yokkute Labs. Disponible : stage, alternance, CDI.', 'Guy Roland Mombo Ndinga, final-year Big Data student at DIT (Dakar), full-stack developer, co-founder of Yokkute Labs. Available: internship, apprenticeship, full-time.'));
 else if (c === 'projets' || c === 'projects' || c === 'ls projets' || c === 'ls projects') {
-[['kairos', 'flutter · fastapi · next.js', TR('live · google play', 'live · google play'), 1], ['medicalpro', 'node.js · medusa', 'production', 1], ['biblioticket', 'ci/cd · kubernetes', TR('en ligne', 'live'), 1], ['u-sen', 'airflow · flask', TR('en dév.', 'in dev'), 0], [TR('ferme-intel.', 'smart-farm'), 'kafka · spark · airflow', TR('académique', 'academic'), 0], ['sira', 'flutter · wave', TR('en dév.', 'in dev'), 0], ['kursbot', 'rag · chromadb', 'lab', 0], ['infra', TR('vps debian durci', 'hardened debian vps'), TR('en service', 'running'), 1]].forEach((r) => out(pad(r[0], 14) + pad(r[1], 26) + '[' + r[2] + ']', r[3] ? '#F2F0EA' : '#CFCCC4'));
+[['wemmo', 'next.js · fastapi · ia', 'production', 1], ['wemmo-entr.', 'next.js · fastapi · ia', 'production', 1], ['kairos', 'flutter · fastapi · next.js', TR('live · google play', 'live · google play'), 1], ['medicalpro', 'node.js · medusa', 'production', 1], ['biblioticket', 'ci/cd · kubernetes', TR('en ligne', 'live'), 1], ['u-sen', 'airflow · flask', TR('en dév.', 'in dev'), 0], [TR('ferme-intel.', 'smart-farm'), 'kafka · spark · airflow', TR('académique', 'academic'), 0], ['sira', 'flutter · wave', TR('en dév.', 'in dev'), 0], ['kursbot', 'rag · chromadb', 'lab', 0], ['infra', TR('vps debian durci', 'hardened debian vps'), TR('en service', 'running'), 1]].forEach((r) => out(pad(r[0], 14) + pad(r[1], 26) + '[' + r[2] + ']', r[3] ? '#F2F0EA' : '#CFCCC4'));
 }
 else if (c === 'stack') { out('lang   typescript javascript python dart sql bash'); out('data   pandas pyspark scikit-learn airflow kafka streamlit'); out(TR('ia     api llm · ollama · rag · chromadb · agents de code', 'ai     llm apis · ollama · rag · chromadb · coding agents')); out('back   node.js medusa fastapi flask postgresql redis pytest'); out('front  react next.js vite tailwind flutter riverpod'); out('ops    docker compose k3d github-actions jenkins caddy nginx'); out(TR('sécu   hardening ufw fail2ban ssh-clés certbot burp-suite', 'sec    hardening ufw fail2ban key-only-ssh certbot burp-suite')); }
 else if (c === 'contact') { out('email    guyroland879@gmail.com', '#F2F0EA'); out('github   github.com/Marlin241', '#F2F0EA'); out('linkedin linkedin.com/in/guy-roland-mombo-ndinga-39324238a', '#F2F0EA'); }

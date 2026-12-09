@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){var p="en",o="/projets/wemmo.html",s=null;try{s=localStorage.getItem("lang")}catch(e){}var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]);var w=s||(l.some(function(x){return /^(fr|wo)/i.test(x)})?"fr":"en");if(w!==p)location.replace(o+location.hash);})();</script>
+<link rel="alternate" hreflang="fr" href="https://rolandmombo.vercel.app/projets/wemmo.html">
+<link rel="alternate" hreflang="en" href="https://rolandmombo.vercel.app/en/projets/wemmo.html">
+<link rel="alternate" hreflang="x-default" href="https://rolandmombo.vercel.app/en/projets/wemmo.html">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wemmo · case study · Guy Roland Mombo Ndinga</title>
+<meta name="description" content="Wemmo and Wemmo Entreprise: two live products designed and built single-handedly, for job seekers and recruiters in French-speaking Africa.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23FF5A1F'%3ERM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../projets/case.css?v=202612072145">
+</head>
+<body>
+<div class="bar" aria-hidden="true"></div>
+<header><div class="wrap"><a class="logo" href="../index.html">RM/</a><span style="display: inline-flex; gap: 22px; align-items: center"><a href="../index.html#projets">← ALL PROJECTS</a><span class="langsw" style="display: inline-flex; gap: 6px; color: #F2F0EA"><a href="/projets/wemmo.html" data-setlang="fr" hreflang="fr" lang="fr" style="color: #F2F0EA; opacity: .45">FR</a><span aria-hidden="true" style="opacity: .45">/</span><a href="/en/projets/wemmo.html" data-setlang="en" hreflang="en" lang="en" aria-current="true" style="color: #F2F0EA; opacity: 1">EN</a></span></span></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<div class="kick rv">Case study 01 · saas product · ai</div>
+<h1 class="rv" style="animation-delay:.1s">Wemmo</h1>
+<p class="lead rv" style="animation-delay:.25s">Two live products, designed and built single-handedly: one helps people find a job, the other helps companies hire.</p>
+<dl class="meta rv" style="animation-delay:.4s"><div><dt>Role</dt><dd>Design and development, solo</dd></div><div><dt>Published by</dt><dd>Yokkute Labs</dd></div><div><dt>Stack</dt><dd>Next.js · FastAPI · PostgreSQL</dd></div><div><dt>Status</dt><dd><span class="live">production</span></dd></div></dl>
+<div class="links"><a class="btn primary" href="https://wemmo.app">wemmo.app ↗</a> <a class="btn" href="https://entreprise.wemmo.app">entreprise.wemmo.app ↗</a></div>
+</div></div>
+<div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;padding-bottom:40px"><a class="sr" href="https://wemmo.app" style="display:block"><img src="../../assets/wemmo.webp?v=202612091100" alt="Wemmo home page" width="1200" height="750" loading="lazy" style="display:block;width:100%;height:auto;border-radius:16px;border:1px solid #222226"></a><a class="sr" href="https://entreprise.wemmo.app" style="display:block"><img src="../../assets/wemmo-entreprise.webp?v=202612091100" alt="Wemmo Entreprise home page" width="1200" height="750" loading="lazy" style="display:block;width:100%;height:auto;border-radius:16px;border:1px solid #222226"></a></div>
+<section><div class="wrap sec"><div><div class="kick">01 / Context</div><h2>The problem</h2></div><div class="sr"><p>In French-speaking Africa, job ads are scattered across many sites, a CV is rarely tailored to the role, and interviews are prepared blind.</p><p>Wemmo brings search, preparation and follow-up together. Wemmo Entreprise gives recruiters the other side of the door.</p></div></div></section>
+<section><div class="wrap sec"><div><div class="kick">02 / Build</div><h2>What I built</h2></div><div class="items sr"><div><h3>Jobs</h3><p>Aggregation from 15+ connectors, deduplication, location filtering, match score and email alerts.</p></div><div><h3>Application</h3><p>CV diagnosis against a job ad, generated then editable CV and cover letter, interview preparation.</p></div><div><h3>Follow-up</h3><p>Kanban board of applications, follow-ups and interview reminders.</p></div><div><h3>Recruiters</h3><p>Job posting, suggested profiles with a score, direct applications and suggested training courses.</p></div></div></div></section>
+<section><div class="wrap"><div class="kick">03 / Architecture</div><h2 style="margin-bottom:36px">The path of a job ad</h2><div class="arch sr" role="img" aria-label="Connectors → Dedup · location → Match score → Candidate ↔ recruiter"><div class="node" style="--d: 3.6s; animation-delay: 0.00s">Connectors</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.00s"></span></div><div class="node" style="--d: 3.6s; animation-delay: 0.90s">Dedup · location</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.40s"></span></div><div class="node" style="--d: 3.6s; animation-delay: 1.80s">Match score</div><div class="wire" aria-hidden="true"><span style="animation-delay: 0.80s"></span></div><div class="node" style="--d: 3.6s; animation-delay: 2.70s">Candidate ↔ recruiter</div></div></div></section>
+<section><div class="wrap"><div class="kick">Technical points</div><h2 style="margin-bottom:36px">Under the hood</h2><div class="points"><div class="sr"><h3>AI under control</h3><p>Generative AI work runs in background tasks, with a switch per feature and cost tracking.</p></div><div class="sr"><h3>Payment</h3><p>Prepaid credits with no subscription, paid online, Mobile Money included.</p></div><div class="sr"><h3>Consent</h3><p>Recruiters first see a profile with no name or photo. Contact details only appear if the candidate agrees.</p></div><div class="sr"><h3>Quality</h3><p>4,000+ automated tests, GitHub Actions CI and automated deployment with Docker.</p></div></div></div></section>
+
+<a class="next wrap" href="kairos.html"><div class="kick">Next case study →</div><div class="t">Kairos</div></a>
+</main>
+<footer><div class="wrap"><span>© 2026 Guy Roland Mombo Ndinga</span><a href="mailto:guyroland879@gmail.com">guyroland879@gmail.com</a></div></footer>
+<script src="../../projets/case.js?v=202612072145" defer></script>
+<script>document.querySelectorAll("[data-setlang]").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("lang",a.getAttribute("data-setlang"))}catch(e){}})});</script>
+</body>
+</html>

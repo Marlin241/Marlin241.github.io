@@ -22,4 +22,4 @@ for f in index.html en/index.html projets/*.html en/projets/*.html; do
 done
 page 404.html ""
 # Les liens directs vers le CV continuent de fonctionner
-cp cv-guy-roland-mombo-ndinga.pdf "$SORTIE/"
+cp cv-guy-roland-mombo-ndinga.pdf cv-guy-roland-mombo-ndinga-en.pdf "$SORTIE/"
