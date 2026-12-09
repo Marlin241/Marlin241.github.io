@@ -8,7 +8,7 @@ const link = links[0];
 
 const EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
 const TR = (fr, en) => (EN ? en : fr);
-const SRC = (EN ? '../assets/cv-apercu-en.webp' : 'assets/cv-apercu.webp') + '?v=202612090230';
+const SRC = (EN ? '../assets/cv-apercu-en.webp' : 'assets/cv-apercu.webp') + '?v=202612090600';
 const COLS = 72;                 // largeur de la page en cubes
 const FLY = 1100, SHARP = 900;   // durées : assemblage puis mise au net (ms)
 
